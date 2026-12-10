@@ -2,12 +2,15 @@
 
 Laboratorios educativos interactivos para aprender experimentando.
 
-## AquaLab — La aventura de dividir
+## Laboratorios
 
-Simulador de divisiones con cubos de agua, ejercicios autocorregibles y desafíos de razonamiento. HTML, CSS y JavaScript sin dependencias externas.
+- [AquaLab](./aqualab/): iniciación a la división mediante cubos de agua, ejercicios y retos.
+- [DivisionLab](./divisionlab/): división escrita paso a paso, práctica guiada, autónoma y memoria del procedimiento.
 
 ## Despliegue
 
-En Settings → Pages, seleccionar Deploy from a branch, main y /(root). La URL prevista es https://rsdelapaz.github.io/primary-academy-labs/.
+GitHub Pages: rama `main`, carpeta `/(root)`.
 
-También se puede abrir index.html directamente en un navegador.
+[Acceder a Primary Academy Labs](https://rsdelapaz.github.io/primary-academy-labs/)
+
+Cada laboratorio es una aplicación HTML autónoma sin dependencias externas. El índice raíz enlaza a ambos con rutas relativas. No se ha refactorizado el código interno de los laboratorios.
