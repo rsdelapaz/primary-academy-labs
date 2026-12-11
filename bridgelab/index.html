@@ -10,9 +10,15 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
 @media(max-width:850px){.layout{grid-template-columns:1fr}.worlds{grid-template-columns:repeat(2,minmax(0,1fr))}.world{font-size:15px;min-height:76px}.world small{display:none}.palette{gap:6px}.piece-btn{min-height:68px;min-width:72px;padding:6px}.tools{padding:9px}.topbar .muted{font-size:12px}.topbar button{min-height:48px}.actions button{min-height:52px}.mission{margin:5px 0 8px}.card.play{padding:9px}.scene{padding:4px}.edit-buttons button{min-height:54px}.offline{margin-top:10px}}
 @media(max-width:380px){header{gap:6px}header>a{font-size:12px;padding:8px}main{padding:6px}.piece-btn{min-width:64px;min-height:64px}.worlds{gap:5px}.world{padding:7px}.topbar{gap:5px}.topbar .muted{font-size:11px}.actions .primary{flex-basis:160px}.actions button{padding:7px}.edit-buttons{grid-template-columns:1fr 1fr}}
 @media(min-width:851px) and (max-height:820px){header{padding-block:7px}.card.play{padding-block:10px}.piece-btn{min-height:66px}.mission{margin:4px 0 7px}.feedback{padding:7px 10px}.actions button{min-height:50px}.edit-buttons button{min-height:52px}}
+
+/* BridgeLab 1.2 — always-visible game selector, distinct from leaving the lab. */
+.game-picker{margin-bottom:12px}.game-picker .topbar{margin-bottom:7px;align-items:center}.game-picker h2{font-size:clamp(16px,1.45vw,22px);line-height:1.2;margin:0}.game-picker .worlds{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:0}.game-picker .world{position:relative;display:grid;grid-template-columns:1fr;grid-template-rows:auto 1fr 15px;place-items:center;align-content:center;gap:3px;min-width:0;min-height:96px;text-align:center;padding:7px 5px 5px;border:1px solid #536e83;border-radius:12px;font-size:clamp(12px,1.05vw,16px);line-height:1.15;background:#1b2a3c}.game-picker .world .ico{font-size:clamp(25px,2.1vw,36px);line-height:1.1}.game-picker .world .game-name{display:block;font-weight:750;overflow-wrap:normal}.game-picker .world .game-current{display:block;min-height:15px;font-size:11px;font-weight:850;line-height:15px;color:#c5f3d9}.game-picker .world[aria-pressed=true]{background:#27483f;border:2px solid #90d9b2;box-shadow:inset 0 0 0 1px #90d9b244}.game-picker .world:hover:not([aria-pressed=true]){background:#30465b}.game-picker .world:focus-visible{outline:3px solid #ffda8b;outline-offset:3px}.game-picker .world[aria-pressed=true] .game-name{color:#e2faeb}
+@media(max-width:1050px){.game-picker .worlds{grid-template-columns:repeat(4,minmax(0,1fr))}.game-picker .world{min-height:82px;font-size:14px}.game-picker .world .ico{font-size:27px}}
+@media(max-width:600px){.game-picker{margin-bottom:8px}.game-picker .topbar{flex-wrap:wrap;gap:3px}.game-picker .worlds{gap:5px}.game-picker .world{min-height:79px;font-size:12px;padding:5px 3px 3px}.game-picker .world .ico{font-size:24px}.game-picker .world .game-current{font-size:10px}header>a{font-size:12px;padding:8px}header{gap:6px}}
+@media(max-width:350px){.game-picker .world{font-size:11px;min-height:76px}.game-picker .world .game-current{font-size:9px}}
 </style></head>
-<body><header><a href="../" aria-label="Volver a los laboratorios">← Laboratorios</a><h1>🌉 BridgeLab</h1></header>
-<main><div class="topbar"><button id="world-toggle" aria-expanded="false" aria-controls="worlds">🗺️ Cambiar aventura</button><p id="progress" class="muted"></p></div><nav id="worlds" class="worlds" aria-label="Mundos de BridgeLab" hidden></nav>
+<body><header><a href="../" aria-label="Salir de BridgeLab y volver a todos los laboratorios">← Todos los laboratorios</a><h1>🌉 BridgeLab</h1></header>
+<main><section class="game-picker" aria-labelledby="games-heading"><div class="topbar"><h2 id="games-heading">🎮 Los 8 juegos de BridgeLab</h2><p id="progress" class="muted"></p></div><nav id="worlds" class="worlds" aria-label="Elegir uno de los ocho juegos de BridgeLab"></nav></section>
 <section class="card play" aria-labelledby="world-title"><div class="mission-head"><h2 id="world-title"></h2><span id="mission-tag" class="tag"></span></div><p id="mission-text" class="mission"></p>
 <div id="free-controls" class="free-controls" hidden><label for="free-target">Anchura del río</label><select id="free-target"><option value="4">4 unidades</option><option value="5">5 unidades</option><option value="6">6 unidades</option><option value="7">7 unidades</option><option value="8">8 unidades</option><option value="9">9 unidades</option><option value="10">10 unidades</option><option value="11">11 unidades</option><option value="12">12 unidades</option></select></div>
 
@@ -36,7 +42,7 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
  const messages={one:`El conejito necesita un puente de ${m.t} unidades. Constrúyelo solo con piezas de uno.`,cut:`Parte el tablón de ${m.t} en dos piezas. El puente debe seguir midiendo lo mismo.`,rescue:`Ayuda al conejito a cruzar. Construye un puente que mida justo ${m.t} unidades.`,broken:`El zorro tiene una parte del puente. Completa lo que falta hasta ${m.t} unidades.`,twins:`Construye dos puentes de ${m.t} unidades, con piezas diferentes. ¡Cambiar solo el orden no vale!`,ten:"Construye un puente de diez usando exactamente dos piezas. Busca parejas diferentes.",engineer:`Construye un puente de ${m.t} unidades usando exactamente ${m.count} piezas de tamaños distintos.`,free:"Elige un tamaño de río y juega con las piezas. Corta, une, cambia el orden y comprueba tus ideas."};return messages[id];
  }
  function reset(keepFound=false){cutOpen=w().id==="cut";const m=mission();rows=[m.start?[...m.start]:[],[]];active=0;selected=rows[0].length?0:-1;passed=false;justAdded=-1;if(!keepFound)found=[];say("Elige una pieza o toca un tablón del puente para cambiarlo.");render();}
- function changeWorld(i){wi=i;mi=0;found=[];$("worlds").hidden=true;$("world-toggle").setAttribute("aria-expanded","false");reset();}
+ function changeWorld(i){if(i===wi)return;wi=i;mi=0;found=[];reset();const button=$("worlds").querySelector('[data-world="'+i+'"]');if(button)button.focus({preventScroll:true});}
  function invalidate(){passed=false;justAdded=-1;msg="";tone="";cutOpen=false;}
  function editAllowed(){return !passed||w().id==="free";}
  function add(n){if(!editAllowed())return;if(total(active)+n>20){say("El taller tiene espacio para 20 unidades. Quita alguna pieza y prueba de nuevo.","try");return;}invalidate();rows[active].push(n);selected=rows[active].length-1;justAdded=selected;render();}
@@ -98,7 +104,9 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
  function equation(i){const a=[...fixed(i),...rows[i]],n=M.sum(a);return labels?(a.length?a.join(" + ")+" = "+n:"Todavía no hay piezas"):"Compara los tamaños. Puedes mostrar los números cuando quieras.";}
  function render(){
  const m=mission(),id=w().id,isTwin=id==="twins",a=rows[active],locked=passed&&id!=="free";
- $("worlds").innerHTML=worlds.map((v,i)=>`<button class="world" data-world="${i}" aria-pressed="${i===wi}"><span class="ico" aria-hidden="true">${v.icon}</span><span>${esc(v.name)}<small>${esc(v.sub)}</small></span></button>`).join("");
+ const shortNames=["Piezas de uno","Corta y une","Rescate","Puente roto","Puentes gemelos","Amigos del 10","Constructor","Juego libre"];
+ if(!$("worlds").querySelector("[data-world]"))$("worlds").innerHTML=worlds.map((v,i)=>`<button class="world" data-world="${i}" aria-label="${esc(v.name)}: ${esc(v.sub)}" aria-pressed="${i===wi}"><span class="ico" aria-hidden="true">${v.icon}</span><span class="game-name">${shortNames[i]}</span><span class="game-current" aria-hidden="true">${i===wi?"✓ Jugando":""}</span></button>`).join("");
+ $("worlds").querySelectorAll("[data-world]").forEach((b,i)=>{b.setAttribute("aria-pressed",String(i===wi));b.querySelector(".game-current").textContent=i===wi?"✓ Jugando":"";});
  $("world-title").textContent=w().name;$("mission-text").textContent=instructions();$("mission-tag").textContent=id==="free"?"Modo libre":id==="ten"?`Parejas: ${found.length} de 5`:`Misión ${mi+1} de ${w().missions.length}`;
  $("progress").textContent=completed===0?"Cada descubrimiento cuenta.":`Misiones resueltas en esta visita: ${completed}`;
  $("free-controls").hidden=id!=="free";$("free-target").value=String(freeTarget);
@@ -132,7 +140,7 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
  ["join","left","right","remove"].forEach(k=>{$(k).onclick=()=>modify(k);});
  $("cut").onclick=()=>{cutOpen=!cutOpen;render();};
  $("cut-choices").addEventListener("click",e=>{const b=e.target.closest("[data-split]");if(b)modify("cut",Number(b.dataset.split));});
- $("world-toggle").onclick=()=>{const show=$("worlds").hidden;$("worlds").hidden=!show;$("world-toggle").setAttribute("aria-expanded",String(show));};
+
  $("check").onclick=check;$("hint").onclick=hint;$("next").onclick=next;$("again").onclick=()=>reset(w().id==="ten"&&found.length<5);
  $("numbers").onchange=e=>{labels=e.target.checked;render();};$("marks").onchange=e=>{units=e.target.checked;render();};
  $("free-target").onchange=e=>{freeTarget=Number(e.target.value);reset();};
