@@ -9,6 +9,10 @@ Laboratorios educativos interactivos para aprender experimentando.
 
 - [GarageLab](./garagelab/): juegos de sumas con coches animados, carrera de cálculo mental y garaje libre, con tres niveles de dificultad.
 
+## Actividades sin pantallas
+
+- [Mates con las manos](./mates-con-las-manos/): ocho misiones físicas para 5–6 años, con materiales caseros, preguntas para el adulto, variantes, referencias e impresión individual o completa.
+
 ## Despliegue
 
 GitHub Pages: rama `main`, carpeta `/(root)`.
