@@ -16,15 +16,18 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
 @media(max-width:1050px){.game-picker .worlds{grid-template-columns:repeat(4,minmax(0,1fr))}.game-picker .world{min-height:82px;font-size:14px}.game-picker .world .ico{font-size:27px}}
 @media(max-width:600px){.game-picker{margin-bottom:8px}.game-picker .topbar{flex-wrap:wrap;gap:3px}.game-picker .worlds{gap:5px}.game-picker .world{min-height:79px;font-size:12px;padding:5px 3px 3px}.game-picker .world .ico{font-size:24px}.game-picker .world .game-current{font-size:10px}header>a{font-size:12px;padding:8px}header{gap:6px}}
 @media(max-width:350px){.game-picker .world{font-size:11px;min-height:76px}.game-picker .world .game-current{font-size:9px}}
+
+/* BridgeLab 1.3 — configurable, mathematically valid mission lengths. */
+.length-settings{margin:8px 0 10px;padding:12px;background:#17283a;border:1px solid #40596e;border-radius:12px}.length-settings label{display:block;font-weight:800;font-size:16px;margin-bottom:6px;color:#e5edf6}.length-settings select{width:100%;min-height:48px;font:inherit;font-size:16px;padding:8px 12px;color:#eef5fc;background:#223b50;border:1px solid #718a9f;border-radius:9px}.length-settings select:disabled{opacity:.85}.length-settings .note{font-size:13px;margin-top:6px}.mission-head .tag{font-size:clamp(12px,1vw,15px)}
 </style></head>
 <body><header><a href="../" aria-label="Salir de BridgeLab y volver a todos los laboratorios">← Todos los laboratorios</a><h1>🌉 BridgeLab</h1></header>
 <main><section class="game-picker" aria-labelledby="games-heading"><div class="topbar"><h2 id="games-heading">🎮 Los 8 juegos de BridgeLab</h2><p id="progress" class="muted"></p></div><nav id="worlds" class="worlds" aria-label="Elegir uno de los ocho juegos de BridgeLab"></nav></section>
 <section class="card play" aria-labelledby="world-title"><div class="mission-head"><h2 id="world-title"></h2><span id="mission-tag" class="tag"></span></div><p id="mission-text" class="mission"></p>
-<div id="free-controls" class="free-controls" hidden><label for="free-target">Anchura del río</label><select id="free-target"><option value="4">4 unidades</option><option value="5">5 unidades</option><option value="6">6 unidades</option><option value="7">7 unidades</option><option value="8">8 unidades</option><option value="9">9 unidades</option><option value="10">10 unidades</option><option value="11">11 unidades</option><option value="12">12 unidades</option></select></div>
+
 
 <div class="layout"><div><div id="twin-controls" class="tabs" hidden><button id="bridge-one" aria-pressed="true">Construir puente 1</button><button id="bridge-two" aria-pressed="false">Construir puente 2</button></div><div id="scene" class="scene"></div>
 <div class="actions"><button id="check" class="primary">🐾 ¿Puede cruzar?</button><button id="next" class="primary" hidden>Siguiente misión →</button><button id="hint" class="gold">💡 Pista</button><button id="again">↻ Reiniciar</button></div><div id="feedback" class="feedback" role="status" aria-live="polite"></div><section id="collection" hidden><h3 style="margin-top:14px;font-size:1rem">Tus parejas del diez</h3><div id="combos" class="combos"></div></section></div>
-<aside class="tools"><h3>🪵 Elige un tablón</h3><p class="muted">Toca para colocarlo en el puente.</p><div id="palette" class="palette"></div><section id="edit" class="edit" hidden><h3>🛠️ Cambia tus piezas</h3><label for="piece-select">Pieza elegida (también puedes tocarla en el puente)</label><select id="piece-select"></select><div class="edit-buttons"><button id="remove">✕ Quitar</button><button id="cut">✂ Partir</button><button id="join">🔗 Unir</button><button id="left">← Mover</button><button id="right">Mover →</button></div><div id="cut-panel" hidden><p class="note">¿Por dónde la partimos? Toca una opción.</p><div id="cut-choices" class="cut-choices"></div></div></section><details class="settings"><summary>⚙️ Opciones de juego</summary><div class="switches"><label><input id="numbers" type="checkbox" checked> Ver números</label><label><input id="marks" type="checkbox" checked> Ver unidades</label></div></details></aside></div></section>
+<aside class="tools"><h3>🪵 Elige un tablón</h3><p class="muted">Toca para colocarlo en el puente.</p><div id="palette" class="palette"></div><section id="edit" class="edit" hidden><h3>🛠️ Cambia tus piezas</h3><label for="piece-select">Pieza elegida (también puedes tocarla en el puente)</label><select id="piece-select"></select><div class="edit-buttons"><button id="remove">✕ Quitar</button><button id="cut">✂ Partir</button><button id="join">🔗 Unir</button><button id="left">← Mover</button><button id="right">Mover →</button></div><div id="cut-panel" hidden><p class="note">¿Por dónde la partimos? Toca una opción.</p><div id="cut-choices" class="cut-choices"></div></div></section><details class="settings"><summary>⚙️ Opciones de juego</summary><div class="length-settings"><label for="target-size">Longitud del puente</label><select id="target-size" aria-describedby="size-note"><option value="random">Variada (1–10)</option><option value="1">1 unidad</option><option value="2">2 unidades</option><option value="3">3 unidades</option><option value="4">4 unidades</option><option value="5">5 unidades</option><option value="6">6 unidades</option><option value="7">7 unidades</option><option value="8">8 unidades</option><option value="9">9 unidades</option><option value="10">10 unidades</option></select><p class="note" id="size-note"></p></div><div class="switches"><label><input id="numbers" type="checkbox" checked> Ver números</label><label><input id="marks" type="checkbox" checked> Ver unidades</label></div></details></aside></div></section>
 <section class="card offline"><div><p class="eyebrow">AHORA, FUERA DE LA PANTALLA</p><h2>Construye un puente de verdad</h2><p>Con papel cuadriculado, tiras de distintos tamaños y un muñeco. ¿Puedes resolver el mismo reto con tus manos?</p></div><a href="../mates-con-las-manos/#puentes">Ver experimento físico →</a></section>
 <section class="card adult-card"><details><summary>Para el adulto: cómo acompañar el juego</summary><p>Deja que el niño elija sus estrategias. Pregunta «¿cómo sabes que encaja?», «¿qué pasaría si partes esa pieza?» o «¿puedes hacerlo de otra manera?». Evita adelantar el resultado. Si necesita ayuda, usa una pista o vuelve a los objetos reales.</p><p>El tamaño representa la cantidad: los tablones del almacén y del puente comparten exactamente la misma escala visual, que no cambia al añadir piezas; en puentes gemelos ambos comparten esa escala. La animación de rescate solo aparece cuando el puente satisface las condiciones. No hay reloj ni penalizaciones. El taller del uno es una opción, no un requisito para jugar.</p><p>Inspiración pedagógica: <a href="https://profebernabeu.com/la-importancia-del-uno/">La importancia del UNO</a> y <a href="https://profebernabeu.com/matematicas-higienicas/">Matemáticas higiénicas</a>. Las misiones son adaptaciones originales, no una reproducción de sus actividades ni una evaluación formal de resultados de aprendizaje.</p></details></section><footer>Primary Academy Labs · Aprende a tu ritmo.</footer></main>
 <script>(function browserApp(worlds,M){
@@ -32,17 +35,38 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
  const colors=["#9fb5c8","#ec8791","#edc36a","#79b7f1","#82d2ad","#bc9ae9","#67ccda","#eea16c","#9ba6f2","#e4d5a5","#a9d77c","#e99fbd","#85c4bf","#d4b5a2","#a6bdde","#c6ce91","#e9ac95","#93d5c8","#c9a6d9","#b8cad9"];
  const color=n=>colors[n-1]||"#a6bbce";
  let wi=0,mi=0,active=0,selected=-1,rows=[[],[]],found=[],passed=false,completed=0,labels=true,units=true,justAdded=-1;
- let msg="",tone="",freeTarget=8,cutOpen=false,lastLayout="";
- const w=()=>worlds[wi], mission=()=>w().id==="free"?{t:freeTarget}:w().missions[mi];
+ let msg="",tone="",cutOpen=false,lastLayout="",currentMission=null;
+ const sizePreferences={},bags={},lastTargets={};
+ const w=()=>worlds[wi], mission=()=>currentMission;
+ function allowedSizes(id){const min=id==="engineer"?3:["cut","broken","twins"].includes(id)?2:1;return id==="ten"?[10]:Array.from({length:11-min},(_,i)=>i+min);}
+ function preference(id){return id==="ten"?"10":sizePreferences[id]||"random";}
+ function makeMission(){
+ const id=w().id,valid=allowedSizes(id),pref=preference(id);let t;
+ if(pref==="random"){
+  if(!bags[id]||!bags[id].length){bags[id]=valid.slice();for(let i=bags[id].length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bags[id][i],bags[id][j]]=[bags[id][j],bags[id][i]];}
+   const b=bags[id];if(b.length>1&&b[b.length-1]===lastTargets[id])[b[0],b[b.length-1]]=[b[b.length-1],b[0]];
+  }
+  t=bags[id].pop();
+ }else t=Number(pref);
+ lastTargets[id]=t;
+ const m={t};
+ if(id==="cut")m.start=[t];
+ if(id==="broken")m.fixed=[1+Math.floor(Math.random()*(t-1))];
+ if(id==="engineer"){m.count=t>=6?3:2;m.distinct=true;}
+ currentMission=m;
+ }
+ function sizeNote(){const id=w().id;if(id==="ten")return "Este juego está dedicado a las parejas que suman 10.";if(id==="engineer")return "De 3 a 10: necesitamos al menos 3 unidades para usar dos tamaños distintos.";if(["cut","broken","twins"].includes(id))return "De 2 a 10: con una sola unidad no se puede hacer este reto.";return "Elige un tamaño fijo o Variada para recorrer todos los tamaños del 1 al 10.";}
+ function changeSize(value){const id=w().id;if(id==="ten"||!(value==="random"||allowedSizes(id).includes(Number(value))))return;if(value===preference(id))return;sizePreferences[id]=value;bags[id]=[];mi=0;makeMission();reset();}
+
  const fixed=i=>i===0?mission().fixed||[]:[];
  const total=i=>M.sum(rows[i])+M.sum(fixed(i));
  function say(t,k=""){msg=t;tone=k;$("feedback").textContent=t;$("feedback").className="feedback "+k;}
  function instructions(){
  const m=mission(),id=w().id;
- const messages={one:`El conejito necesita un puente de ${m.t} unidades. Constrúyelo solo con piezas de uno.`,cut:`Parte el tablón de ${m.t} en dos piezas. El puente debe seguir midiendo lo mismo.`,rescue:`Ayuda al conejito a cruzar. Construye un puente que mida justo ${m.t} unidades.`,broken:`El zorro tiene una parte del puente. Completa lo que falta hasta ${m.t} unidades.`,twins:`Construye dos puentes de ${m.t} unidades, con piezas diferentes. ¡Cambiar solo el orden no vale!`,ten:"Construye un puente de diez usando exactamente dos piezas. Busca parejas diferentes.",engineer:`Construye un puente de ${m.t} unidades usando exactamente ${m.count} piezas de tamaños distintos.`,free:"Elige un tamaño de río y juega con las piezas. Corta, une, cambia el orden y comprueba tus ideas."};return messages[id];
+ const messages={one:`El conejito necesita un puente de ${m.t} unidades. Constrúyelo solo con piezas de uno.`,cut:`Parte el tablón de ${m.t} en dos piezas. El puente debe seguir midiendo lo mismo.`,rescue:`Ayuda al conejito a cruzar. Construye un puente que mida justo ${m.t} unidades.`,broken:`El zorro tiene una parte del puente. Completa lo que falta hasta ${m.t} unidades.`,twins:`Construye dos puentes de ${m.t} unidades, con piezas diferentes. ¡Cambiar solo el orden no vale!`,ten:"Construye un puente de diez usando exactamente dos piezas. Busca parejas diferentes.",engineer:`Construye un puente de ${m.t} unidades usando exactamente ${m.count} piezas de tamaños distintos.`,free:`El río mide ${m.t} ${m.t===1?"unidad":"unidades"}. Corta, une, cambia el orden y comprueba tus ideas.`};return messages[id];
  }
  function reset(keepFound=false){cutOpen=w().id==="cut";const m=mission();rows=[m.start?[...m.start]:[],[]];active=0;selected=rows[0].length?0:-1;passed=false;justAdded=-1;if(!keepFound)found=[];say("Elige una pieza o toca un tablón del puente para cambiarlo.");render();}
- function changeWorld(i){if(i===wi)return;wi=i;mi=0;found=[];reset();const button=$("worlds").querySelector('[data-world="'+i+'"]');if(button)button.focus({preventScroll:true});}
+ function changeWorld(i){if(i===wi)return;wi=i;mi=0;found=[];makeMission();reset();const button=$("worlds").querySelector('[data-world="'+i+'"]');if(button)button.focus({preventScroll:true});}
  function invalidate(){passed=false;justAdded=-1;msg="";tone="";cutOpen=false;}
  function editAllowed(){return !passed||w().id==="free";}
  function add(n){if(!editAllowed())return;if(total(active)+n>20){say("El taller tiene espacio para 20 unidades. Quita alguna pieza y prueba de nuevo.","try");return;}invalidate();rows[active].push(n);selected=rows[active].length-1;justAdded=selected;render();}
@@ -57,7 +81,7 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
  if(id==="ten")found.push(M.signature(rows[0]));
  passed=true;completed++;justAdded=-1;render();say(id==="ten"&&found.length===5?"¡Has encontrado las cinco parejas de números positivos que forman diez!":id==="cut"?"¡Lo has descubierto! Cambian las piezas, pero no la longitud.":id==="twins"?"¡Dos puentes iguales de largos y con piezas distintas!":"¡Rescate conseguido! ¿Cómo lo has sabido?","good");
  }
- function next(){if(!passed)return;if(w().id==="ten"){if(found.length<5){mi=found.length;reset(true);}else{mi=0;reset(false);}return;}mi=(mi+1)%w().missions.length;reset();}
+ function next(){if(!passed)return;if(w().id==="ten"){if(found.length<5){mi=found.length;reset(true);}else{mi=0;reset(false);}return;}mi++;makeMission();reset();}
  function hint(){const id=w().id,m=mission();const hints={one:"Una pieza de uno mide una casilla. ¿Cuántas casillas hay en el río?",cut:"Toca el tablón, pulsa Partir y elige por dónde cortarlo. Compara los dos trozos con el tablón original.",rescue:"Compara el final del puente con la orilla. Puedes probar una pieza, quitarla o partirla.",broken:"Mira la parte que ya existe. ¿Puedes encontrar una pieza que cubra el hueco?",twins:"Prueba partir una pieza en un puente y dejar el otro igual.",ten:"Si una pieza aumenta de tamaño, ¿qué tiene que pasar con la otra?",engineer:"Primero construye la longitud. Después cambia las piezas sin cambiar lo que mide.",free:"Prueba unir dos piezas y después partir la pieza nueva. ¿Qué ha cambiado?"};say(hints[id]);}
  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  function animal(x,y,kind,crossed,end=x){
@@ -107,9 +131,9 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
  const shortNames=["Piezas de uno","Corta y une","Rescate","Puente roto","Puentes gemelos","Amigos del 10","Constructor","Juego libre"];
  if(!$("worlds").querySelector("[data-world]"))$("worlds").innerHTML=worlds.map((v,i)=>`<button class="world" data-world="${i}" aria-label="${esc(v.name)}: ${esc(v.sub)}" aria-pressed="${i===wi}"><span class="ico" aria-hidden="true">${v.icon}</span><span class="game-name">${shortNames[i]}</span><span class="game-current" aria-hidden="true">${i===wi?"✓ Jugando":""}</span></button>`).join("");
  $("worlds").querySelectorAll("[data-world]").forEach((b,i)=>{b.setAttribute("aria-pressed",String(i===wi));b.querySelector(".game-current").textContent=i===wi?"✓ Jugando":"";});
- $("world-title").textContent=w().name;$("mission-text").textContent=instructions();$("mission-tag").textContent=id==="free"?"Modo libre":id==="ten"?`Parejas: ${found.length} de 5`:`Misión ${mi+1} de ${w().missions.length}`;
+ $("world-title").textContent=w().name;$("mission-text").textContent=instructions();$("mission-tag").textContent=id==="ten"?`Parejas: ${found.length} de 5`: `${id==="free"?"Modo libre":"Reto "+(mi+1)} · ${m.t} ${m.t===1?"unidad":"unidades"}`;
  $("progress").textContent=completed===0?"Cada descubrimiento cuenta.":`Misiones resueltas en esta visita: ${completed}`;
- $("free-controls").hidden=id!=="free";$("free-target").value=String(freeTarget);
+ const valid=allowedSizes(id);$("target-size").value=preference(id);$("target-size").disabled=id==="ten";$("target-size").querySelectorAll("option").forEach(o=>{o.disabled=o.value==="random"?id==="ten":!valid.includes(Number(o.value));if(o.value==="random")o.textContent="Variada ("+valid[0]+"–"+valid[valid.length-1]+")";});$("size-note").textContent=sizeNote();
  $("twin-controls").hidden=!isTwin;$("bridge-one").setAttribute("aria-pressed",String(active===0));$("bridge-two").setAttribute("aria-pressed",String(active===1));
  const d=dimensions();lastLayout=[d.sw,d.pw,d.h,d.unit,d.pieceH].join("|");
  const oldScroll=[...document.querySelectorAll(".river-scroll")].map(e=>e.scrollLeft);
@@ -125,7 +149,7 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
  $("cut").setAttribute("aria-expanded",String(cutOpen&&v>1));$("cut-panel").hidden=locked||!cutOpen||v<2;
  $("cut-choices").innerHTML=v>1?Array.from({length:v-1},(_,i)=>{const k=i+1;return '<button class="cut-choice" data-split="'+k+'" aria-label="Partir en '+k+' y '+(v-k)+'"><span class="cut-demo"><span style="width:'+Math.max(13,k*8)+'px;background:'+color(k)+'">'+(labels?k:"")+'</span><span style="width:'+Math.max(13,(v-k)*8)+'px;background:'+color(v-k)+'">'+(labels?v-k:"")+'</span></span></button>';}).join(""):"";
  $("check").disabled=passed;$("check").hidden=passed&&id!=="free";$("check").textContent=id==="free"?"Comprobar el puente":"🐾 ¿Puede cruzar?";
- $("next").hidden=!passed||id==="free";$("next").textContent=id==="ten"?(found.length===5?"Volver a jugar":"Otra pareja →"):"Siguiente misión →";
+ $("next").hidden=!passed;$("next").textContent=id==="ten"?(found.length===5?"Volver a jugar":"Otra pareja →"):id==="free"?"Otro reto →":"Siguiente misión →";
  $("again").textContent=passed?"↻ Otro puente":"↻ Reiniciar";
  $("collection").hidden=id!=="ten";$("combos").innerHTML=found.length?found.map(v=>`<span class="combo">${esc(v.replace("+"," + "))}</span>`).join(""):'<span class="muted">Todavía no has guardado ninguna pareja.</span>';
  $("feedback").textContent=msg||"Prueba una pieza. Puedes cambiar de idea tantas veces como quieras.";$("feedback").className="feedback "+tone;
@@ -143,8 +167,8 @@ main{width:100%;max-width:none;padding:clamp(8px,1.4vw,22px);margin:0}.topbar{di
 
  $("check").onclick=check;$("hint").onclick=hint;$("next").onclick=next;$("again").onclick=()=>reset(w().id==="ten"&&found.length<5);
  $("numbers").onchange=e=>{labels=e.target.checked;render();};$("marks").onchange=e=>{units=e.target.checked;render();};
- $("free-target").onchange=e=>{freeTarget=Number(e.target.value);reset();};
- reset();
+ $("target-size").onchange=e=>changeSize(e.target.value);
+ makeMission();reset();
  let resizePending=false;
  function onResize(){if(resizePending)return;resizePending=true;requestAnimationFrame(()=>{resizePending=false;const d=dimensions(),sig=[d.sw,d.pw,d.h,d.unit,d.pieceH].join("|");if(sig!==lastLayout)render();});}
  window.addEventListener("resize",onResize);
