@@ -21,4 +21,4 @@ GitHub Pages: rama `main`, carpeta `/(root)`.
 
 [Acceder a Primary Academy Labs](https://rsdelapaz.github.io/primary-academy-labs/)
 
-Cada laboratorio es una aplicación HTML autónoma sin dependencias externas. El índice raíz enlaza a los laboratorios con rutas relativas. No se ha refactorizado el código interno de los laboratorios.
+Cada laboratorio es una aplicación HTML autónoma sin dependencias externas. El índice raíz ofrece un catálogo responsive con filtro por edad (5–12 años, orientativo) y enlaces relativos. Las edades se solapan para respetar distintos ritmos de aprendizaje; la opción Todas muestra el catálogo completo. No se ha refactorizado el código interno de los laboratorios.
