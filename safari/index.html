@@ -1,0 +1,313 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Safari · Adivina el animal</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fffae9;background:radial-gradient(ellipse at 50% 36%,#285449,transparent 65%),#0a2423;min-height:100svh;font:17px system-ui;text-align:center}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{margin:auto;width:min(92%,950px);padding:18px 0}header{border-bottom:1px solid #ffffff24}strong{font: bold 25px Georgia;display:flex;align-items:center;gap:10px}svg{width:32px;fill:#ffbf55;transform:rotate(-15deg)}button,select{font:bold 16px system-ui;border:1px solid #ffffff42;color:inherit;background:#153835;padding:12px 19px;border-radius:30px;cursor:pointer}button:active{transform:scale(.97)}button:hover{border-color:#ffbf55}button:disabled{opacity:.55}main{padding:clamp(16px,4vh,44px) 0 0}small,footer{font:bold 12px system-ui;color:#b1d5c9;letter-spacing:1.6px}small{color:#ffca71}h1{font: bold clamp(30px,5vw,56px)/1.1 Georgia;margin:9px auto 20px;letter-spacing:-1px}#stage{--w:min(64vw,39svh,360px);height:calc(var(--w) + 22px);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}figure{position:absolute;margin:0;width:var(--w);height:var(--w);border-radius:11%;overflow:hidden;box-shadow:0 12px 28px #06191577;background:#234740;border:3px solid #ffffff59;transform:translateX(-84%) scale(.73) rotate(-8deg);opacity:.61}figure:last-child{transform:translateX(84%) scale(.73) rotate(8deg)}figure:nth-child(2){z-index:2;transform:none;opacity:1;border:4px solid #ffca71}img{width:100%;height:100%;object-fit:cover;transition:transform .65s,filter .65s}.hidden img{filter:blur(13px);transform:scale(1.38)}.hard img{filter:blur(7px);transform:scale(2.6)}.roll figure{animation:roll .19s infinite linear}.roll img{transition:none;filter:blur(4px)}@keyframes roll{from{translate:13%}to{translate:-13%}}.land{animation:pop .5s}@keyframes pop{40%{scale:1.05}}#meter{width:min(65%,320px);margin:14px auto 0;height:6px;border-radius:5px;background:#ffffff25;overflow:hidden}#bar{height:100%;background:#ffbf55}p{margin:0 auto;width:min(94%,560px);min-height:78px;display:grid;place-items:center;line-height:1.4;padding:9px 0;color:#e3f3ec}.row{justify-content:center}#action,#done{background:#ffbf55;color:#182e29;border:none;font-size:19px;padding:16px 30px;box-shadow:0 4px #b97828}footer{margin-top:24px;border-top:1px solid #ffffff24;letter-spacing:.6px}dialog{border:none;background:#163934;color:inherit;padding:26px;border-radius:24px;width:min(94%,400px)}dialog::backdrop{background:#001714c9}label{display:flex;align-items:center;justify-content:space-between;margin:20px auto}h2{font: bold 30px Georgia} [hidden]{display:none!important}
+@media(max-width:500px){header{padding:12px 0}button{padding:12px}#action{padding:15px 20px}footer{margin-top:16px}p{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<header><strong><svg viewBox="0 0 40 40"><ellipse cx="6" cy="16" rx="4" ry="6"/><ellipse cx="15" cy="8" rx="4" ry="6"/><ellipse cx="25" cy="8" rx="4" ry="6"/><ellipse cx="34" cy="16" rx="4" ry="6"/><path d="M7 31Q7 26 15 19Q20 14 25 19Q39 32 30 36Q27 38 20 35Q6 40 7 31"/></svg>Safari</strong><button id="settings">⚙ Ajustes</button></header>
+<main><small id="statusLine">EXPEDICIÓN EN FAMILIA</small><h1 id="titleLine" aria-live="polite">¿Qué animal será?</h1>
+<div id="stage"><figure><img alt=""></figure><figure id="center"><img alt=""></figure><figure><img alt=""></figure></div>
+<div id="meter" hidden><div id="bar"></div></div>
+<p id="info" aria-live="polite">Gira, espera a que pare y di el nombre en voz alta.</p>
+<div class="row"><button id="hint" hidden>Pista</button><button id="action">Girar carrusel →</button></div></main>
+<footer><span id="mode"></span><span id="count"></span></footer>
+<dialog id="panel"><h2>Tu expedición</h2>
+<label>Dificultad<select id="level"><option>Fácil</option><option selected>Explorador</option><option>Experto</option></select></label>
+<label>Parada tras<select id="speed"><option value="1">1 segundo</option><option value="3" selected>3 segundos</option><option value="5">5 segundos</option></select></label>
+<label>Para adivinar<select id="seconds"><option value="0">Sin límite</option><option value="5">5 segundos</option><option value="10" selected>10 segundos</option><option value="20">20 segundos</option></select></label>
+<p>Los cambios se aplican al siguiente giro.</p><button id="done">Listo</button></dialog>
+<script>
+const animals=[
+ [
+  "giraffe",
+  "jirafa",
+  "Tengo un cuello larguísimo.",
+  "Como las personas, tengo siete vértebras en el cuello.",
+  "https://animal-game-rspaz16.vercel.app/img/giraffe.81ef24a0.webp"
+ ],
+ [
+  "koala",
+  "koala",
+  "Me alimento de hojas de eucalipto.",
+  "Llevo a mi cría en una bolsa.",
+  "https://animal-game-rspaz16.vercel.app/img/koala.193bf851.webp"
+ ],
+ [
+  "zebra",
+  "cebra",
+  "Mi abrigo tiene rayas blancas y negras.",
+  "Cada una tiene un dibujo de rayas distinto.",
+  "https://animal-game-rspaz16.vercel.app/img/zebra.e7196369.webp"
+ ],
+ [
+  "elephant",
+  "elefante",
+  "Uso mi nariz como una mano.",
+  "Aspiro agua con la trompa y la vierto en mi boca.",
+  "https://animal-game-rspaz16.vercel.app/img/elephant.27ff8e4e.webp"
+ ],
+ [
+  "kangaroo",
+  "canguro",
+  "Avanzo a grandes saltos.",
+  "Uso la cola como apoyo cuando camino despacio.",
+  "https://animal-game-rspaz16.vercel.app/img/kangaroo.86182611.webp"
+ ],
+ [
+  "turtle",
+  "tortuga",
+  "Llevo una armadura a cuestas.",
+  "Mi caparazón forma parte de mi esqueleto.",
+  "https://animal-game-rspaz16.vercel.app/img/turtle.a79b09f2.webp"
+ ],
+ [
+  "polar_bear",
+  "oso polar",
+  "Camino sobre el hielo del Ártico.",
+  "Mi piel es negra bajo el pelaje claro.",
+  "https://animal-game-rspaz16.vercel.app/img/polar_bear.99f65788.webp"
+ ],
+ [
+  "hedgehog",
+  "erizo",
+  "Si me asusto, me hago una bola.",
+  "Mis púas son pelos modificados.",
+  "https://animal-game-rspaz16.vercel.app/img/hedgehog.b786f437.webp"
+ ],
+ [
+  "gorilla",
+  "gorila",
+  "Soy el mayor de los primates.",
+  "Al caminar apoyo los nudillos en el suelo.",
+  "https://animal-game-rspaz16.vercel.app/img/gorilla.e00b6aad.webp"
+ ],
+ [
+  "rhinoceros",
+  "rinoceronte",
+  "Tengo un cuerno o dos sobre la nariz.",
+  "Mis cuernos son de queratina, como tus uñas.",
+  "https://animal-game-rspaz16.vercel.app/img/rhinoceros.2f9402b4.webp"
+ ],
+ [
+  "walrus",
+  "morsa",
+  "Tengo bigotes y dos colmillos muy largos.",
+  "Con mis bigotes encuentro comida en el fondo marino.",
+  "https://animal-game-rspaz16.vercel.app/img/walrus.11d664a6.webp"
+ ],
+ [
+  "otter",
+  "nutria",
+  "Soy alargada y nado muy bien.",
+  "Mi pelaje atrapa aire y me protege del frío.",
+  "https://animal-game-rspaz16.vercel.app/img/otter.979b12a3.webp"
+ ],
+ [
+  "cheetah",
+  "guepardo",
+  "Soy el animal terrestre más veloz.",
+  "Las líneas negras que bajan desde mis ojos parecen lágrimas.",
+  "https://animal-game-rspaz16.vercel.app/img/cheetah.d39c54d8.webp"
+ ],
+ [
+  "lynx",
+  "lince",
+  "Tengo pinceles de pelo en las orejas.",
+  "Mi cola es corta y acaba en una punta oscura.",
+  "https://animal-game-rspaz16.vercel.app/img/lynx.a0d03c6b.webp"
+ ],
+ [
+  "raccoon",
+  "mapache",
+  "Parece que llevo un antifaz.",
+  "Tengo cinco dedos en cada pata delantera.",
+  "https://animal-game-rspaz16.vercel.app/img/raccoon.c480a314.webp"
+ ],
+ [
+  "skunk",
+  "mofeta",
+  "Mi defensa huele fatal.",
+  "Levanto la cola para avisar antes de rociar.",
+  "https://animal-game-rspaz16.vercel.app/img/skunk.eed6b92d.webp"
+ ],
+ [
+  "orangutan",
+  "orangután",
+  "Tengo pelo rojizo y brazos larguísimos.",
+  "Construyo nidos en los árboles para dormir.",
+  "https://animal-game-rspaz16.vercel.app/img/orangutan.b39e8c67.webp"
+ ],
+ [
+  "beaver",
+  "castor",
+  "Construyo diques con ramas.",
+  "Mis incisivos siguen creciendo durante toda mi vida.",
+  "https://animal-game-rspaz16.vercel.app/img/beaver.111b364b.webp"
+ ],
+ [
+  "starfish",
+  "estrella de mar",
+  "Tengo brazos y vivo en el mar.",
+  "Me desplazo con cientos de pequeños pies tubulares.",
+  "https://animal-game-rspaz16.vercel.app/img/starfish.d9e05281.webp"
+ ],
+ [
+  "whale",
+  "ballena",
+  "Subo a la superficie para respirar.",
+  "Soy un mamífero y alimento a mi cría con leche.",
+  "https://animal-game-rspaz16.vercel.app/img/whale.c5cb6e54.webp"
+ ],
+ [
+  "okapi",
+  "okapi",
+  "Tengo patas de rayas y cuerpo marrón.",
+  "Mi pariente vivo más cercano es la jirafa.",
+  "https://animal-game-rspaz16.vercel.app/img/okapi.dc2e8ff9.webp"
+ ],
+ [
+  "capybara",
+  "capibara",
+  "Soy el roedor más grande del mundo.",
+  "Tengo los ojos y las orejas en lo alto para nadar casi sumergido.",
+  "https://animal-game-rspaz16.vercel.app/img/capybara.869336b4.webp"
+ ],
+ [
+  "tapir",
+  "tapir",
+  "Mi nariz parece una trompa corta.",
+  "Tengo cuatro dedos delante y tres detrás.",
+  "https://animal-game-rspaz16.vercel.app/img/tapir.fcbd4b68.webp"
+ ],
+ [
+  "anteater",
+  "oso hormiguero",
+  "Busco insectos con una lengua pegajosa.",
+  "No tengo dientes.",
+  "https://animal-game-rspaz16.vercel.app/img/anteater.75d3d58d.webp"
+ ],
+ [
+  "eagle_owl",
+  "búho real",
+  "Tengo dos penachos y grandes ojos naranjas.",
+  "Esos penachos son plumas, mis oídos están más abajo.",
+  "https://animal-game-rspaz16.vercel.app/img/eagle_owl.be1f87a3.webp"
+ ],
+ [
+  "snowy_owl",
+  "búho nival",
+  "Soy un ave clara de la tundra.",
+  "También puedo cazar a plena luz del día.",
+  "https://animal-game-rspaz16.vercel.app/img/snowy_owl.f41f5018.webp"
+ ],
+ [
+  "squirrel",
+  "ardilla",
+  "Salto entre ramas con mi cola esponjosa.",
+  "Mi cola me ayuda a mantener el equilibrio.",
+  "https://animal-game-rspaz16.vercel.app/img/squirrel.63dceded.webp"
+ ],
+ [
+  "reindeer",
+  "reno",
+  "Tiro del trineo de Papá Noel.",
+  "También las hembras pueden tener astas.",
+  "https://animal-game-rspaz16.vercel.app/img/reindeer.26aa9788.webp"
+ ],
+ [
+  "jaguar",
+  "jaguar",
+  "Soy el mayor felino de América.",
+  "Muchas de mis manchas tienen puntitos dentro.",
+  "https://animal-game-rspaz16.vercel.app/img/jaguar.a1787730.webp"
+ ],
+ [
+  "leopard",
+  "leopardo",
+  "Soy un felino moteado de África y Asia.",
+  "Puedo subir mis presas a los árboles.",
+  "https://animal-game-rspaz16.vercel.app/img/leopard.b7b540d2.webp"
+ ],
+ [
+  "chimpanzee",
+  "chimpancé",
+  "Uso ramitas para pescar termitas.",
+  "Puedo aprender a usar herramientas observando a otros.",
+  "https://animal-game-rspaz16.vercel.app/img/chimpanzee.60048d1d.webp"
+ ],
+ [
+  "coati",
+  "coatí",
+  "Tengo el hocico largo y la cola anillada.",
+  "Suelo llevar la cola levantada cuando camino.",
+  "https://animal-game-rspaz16.vercel.app/img/coati.24bd4177.webp"
+ ],
+ [
+  "aardvark",
+  "cerdo hormiguero",
+  "Tengo orejas de conejo y excavo en África.",
+  "Mis madrigueras sirven de refugio a otros animales.",
+  "https://animal-game-rspaz16.vercel.app/img/aardvark.31d511e2.webp"
+ ],
+ [
+  "chicken",
+  "gallina",
+  "Pongo huevos y cacareo.",
+  "Para triturar la comida uso un órgano muscular llamado molleja.",
+  "https://animal-game-rspaz16.vercel.app/img/chicken.1fcb9526.webp"
+ ],
+ [
+  "hare",
+  "liebre",
+  "Me parezco al conejo y tengo patas muy largas.",
+  "Mis crías nacen con pelo y los ojos abiertos.",
+  "https://animal-game-rspaz16.vercel.app/img/hare.c3c5916c.webp"
+ ],
+ [
+  "burro",
+  "burro",
+  "Tengo orejas largas y rebuzno.",
+  "Mis grandes orejas también me ayudan a perder calor.",
+  "https://animal-game-rspaz16.vercel.app/img/burro.77663522.webp"
+ ]
+];
+const $=id=>document.getElementById(id);
+const [stage,center,action,hint,info,titleLine,statusLine,meter,bar,panel,level,speed,seconds]=['stage','center','action','hint','info','titleLine','statusLine','meter','bar','panel','level','speed','seconds'].map($);
+const photos=[...stage.querySelectorAll('img')], key='safari-v1';
+let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
+let seen=(saved.seen||[]).filter(id=>animals.some(a=>a[0]===id)),last=saved.last,phase='ready',current,timer;
+for(const el of [level,speed,seconds])if(saved[el.id])el.value=saved[el.id];
+function save(){try{localStorage.setItem(key,JSON.stringify({seen,last,level:level.value,speed:speed.value,seconds:seconds.value}))}catch{}}
+function stats(){$('mode').textContent=level.value+' · '+(Number(seconds.value)?seconds.value+' s':'sin reloj');$('count').textContent=seen.length+' / '+animals.length+' descubiertos'}
+$('settings').onclick=()=>panel.showModal();$('done').onclick=()=>panel.close();panel.onclose=()=>{save();stats()};
+const pick=list=>list[Math.floor(Math.random()*list.length)];
+function show(a,i){photos[i].src=a[4]}
+function trio(a){let b=pick(animals.filter(x=>x!==a));show(b,0);show(a,1);show(pick(animals.filter(x=>x!==a&&x!==b)),2)}
+[animals[1],animals[2],animals[0]].forEach(show);stats();
+for(const a of animals){let im=new Image();im.src=a[4]}
+function spin(){
+ phase='spin';$('settings').disabled=true;action.textContent='Parar ahora';hint.hidden=true;meter.hidden=true;
+ titleLine.textContent='¡Allá vamos!';statusLine.textContent='BUSCANDO ANIMAL';info.textContent='Puedes parar el carrusel cuando quieras.';
+ if(seen.length===animals.length)seen=[];
+ current=pick(animals.filter(a=>!seen.includes(a[0])&&(a[0]!==last||seen.length>0)));
+ center.className='';let reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ stage.className='roll';let start=performance.now(),duration=1000*speed.value;
+ function tick(){let f=(performance.now()-start)/duration;if(f>=1)return stopSpin();if(!reduced)trio(pick(animals));timer=setTimeout(tick,85+260*f**3)}
+ tick()
+}
+async function stopSpin(){
+ clearTimeout(timer);phase='loading';action.disabled=true;action.textContent='Preparando…';
+ center.className=['','hidden','hard'][level.selectedIndex];trio(current);
+ try{await photos[1].decode()}catch{stage.className='';phase='ready';action.disabled=false;action.textContent='Reintentar';info.textContent='La foto no se ha cargado. Comprueba la conexión.';$('settings').disabled=false;return}
+ stage.className='';center.classList.add('land');phase='guess';action.disabled=false;action.textContent='Descubrir';hint.hidden=false;hint.disabled=false;
+ titleLine.textContent='¿Quién soy?';info.textContent='Di mi nombre en voz alta o pide una pista.';
+ let total=Number(seconds.value),end=performance.now()+total*1000;meter.hidden=!total;
+ function clock(){let left=Math.max(0,end-performance.now());bar.style.width=(total?100*left/(total*1000):100)+'%';statusLine.textContent=!total?'SIN PRISA':left?'QUEDAN '+Math.ceil(left/1000)+' s':'¡TIEMPO! · DESCUBRE LA RESPUESTA';if(left)timer=setTimeout(clock,80)}
+ clock()
+}
+hint.onclick=()=>{hint.disabled=true;info.textContent=current[2];if(center.classList.contains('hard'))center.className='hidden'};
+function reveal(){clearTimeout(timer);phase='answer';center.className='';photos[1].alt=current[1];meter.hidden=hint.hidden=true;
+ titleLine.textContent=current[1][0].toUpperCase()+current[1].slice(1);info.textContent=current[3];statusLine.textContent='¿LO SABÍAS?';last=current[0];seen.push(last);save();stats();
+ action.textContent=seen.length===animals.length?'Nueva expedición →':'Otro animal →';$('settings').disabled=false}
+action.onclick=()=>{if(phase==='spin')stopSpin();else if(phase==='guess')reveal();else if(phase!=='loading'){photos[1].alt='';spin()}};
+</script></html>
