@@ -66,6 +66,30 @@ header{height:15svh}
 @media(max-width:540px){section{padding-top:0}body{--w:min(76vw,36svh)}#info{min-height:3.85em;margin:0 auto 3px}header{height:16svh}}
 @media(max-height:700px){body{--w:min(69vw,31svh)}header{height:15svh}h1,.answer h1{font-size:min(8vw,5.6svh)}#info{font-size:14px}#action{--size:99px}}
 @media(max-height:560px) and (orientation:landscape){body{--w:min(41vw,53svh)}header{height:23svh}#action{--size:min(25svh,108px)}#hint{--size:min(22svh,93px)}#info{font-size:14px;min-height:3em}h1,.answer h1{font-size:min(5vw,9svh)}}
+#statusLine,#info:empty{display:none}
+section{--space:clamp(72px,14svh,148px);isolation:isolate}
+#titleLine{height:var(--space);display:grid;align-items:center;max-width:95vw;white-space:nowrap;position:relative}
+.answer #titleLine{font-size:min(var(--fit,16vw),10.8svh,118px);text-transform:uppercase;letter-spacing:-.025em;color:#ffef83;-webkit-text-stroke:.13em #35192b;paint-order:stroke fill;text-shadow:0 .052em #ffae13,0 .105em #d85308,0 .16em #301624,0 .19em .11em #00171c98;transform:rotate(-3deg);animation:slam .52s both}
+@keyframes slam{0%{transform:rotate(-10deg) scale(.25);opacity:0}52%{transform:rotate(1deg) scale(1.09)}75%{transform:rotate(-5deg) scale(.96)}100%{transform:rotate(-3deg)}}
+section:before{content:"";position:absolute;inset:0 auto auto;width:min(99%,780px);height:var(--space);background:radial-gradient(ellipse,#061b24b0,transparent 71%);z-index:-1}
+.answer #titleLine:before,.answer #titleLine:after{content:'';position:absolute;left:calc(100% + .16em);width:.52em;height:.8em;background:#ffdd4b;clip-path:polygon(0 37%,54% 0,74% 12%,0 42%,100% 42%,99% 61%,0 49%,80% 85%,62% 100%,0 57%);filter:drop-shadow(0 3px #8d4521)}
+.answer #titleLine:before{left:auto;right:calc(100% + .16em);transform:scaleX(-1)}
+section .row{margin-top:1.6svh}
+#action,#hint{padding:0;--size:min(20svh,44vw,204px);transition:transform .13s,filter .16s;filter:drop-shadow(0 9px 3px #00181cb0)}
+#hint{--size:min(15svh,27vw,140px)}
+#action:not(:disabled) .print,#hint .print{animation:beckon 2.45s ease-in-out infinite;transform-origin:50% 80%}
+#action:before,#hint:before{content:'';position:absolute;inset:-15%;z-index:-2;background:radial-gradient(ellipse,#ffbc24b0,transparent 68%);animation:aura 2.45s ease-in-out infinite;pointer-events:none}
+#hint:before{background:radial-gradient(ellipse,#38cff9a3,transparent 68%)}
+@keyframes beckon{0%,56%,100%{transform:scale(.97)}71%{transform:translateY(-4%) scale(1.05);filter:brightness(1.16)}82%{transform:scale(.98)}90%{transform:scale(1.025)}}
+@keyframes aura{0%,55%,100%{opacity:.42;transform:scale(.91)}72%,90%{opacity:1;transform:scale(1.12)}}
+body #action:disabled,body #action:active,body #hint:active{transform:translateY(8px) scale(.91);filter:drop-shadow(0 2px 1px #041311)}
+body #action:disabled .print{filter:saturate(.55) brightness(.7)}
+#action:disabled:before{display:none}
+#action:disabled use:first-of-type{transform:translateY(-5px)}
+body[data-step=guess] #titleLine{height:calc(var(--space)*.65)}
+#info:not(:empty){min-height:0;font-size:clamp(14px,2svh,19px);margin:0 auto}
+@media(max-height:700px){#action{--size:min(20svh,41vw)}}
+@media(max-height:560px) and (orientation:landscape){section{--space:24svh}#action{--size:min(33svh,19vw)}#hint{--size:min(25svh,14vw)}.answer #titleLine{font-size:min(var(--fit),14svh)}}
 </style><!--Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), with Reserved Font Names "Lilita One"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -166,13 +190,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button id="settings" aria-label="Ajustar juego"><svg viewBox="0 0 64 64"><path fill="#fff7cf" stroke="#14343b" stroke-width="3" stroke-linejoin="round" fill-rule="evenodd" d="M26 3H38L40 11 45 13 52 9 60 19 54 25 55 30 63 34 60 46 51 45 47 50 48 59 36 62 32 54 26 54 21 61 10 54 13 46 10 41 2 40 2 27 10 25 13 20 9 12 20 6 25 13ZM42 33A10 10 0 1 0 22 33A10 10 0 1 0 42 33"/></svg><span id="mode"></span></button>
 </header>
 <main><div id="stage"><div id="track"></div><div id="frame"><i></i><i></i><i></i><i></i></div></div>
-<section><small id="statusLine">EXPEDICIÓN EN FAMILIA</small><h1 id="titleLine" aria-live="polite">¿Qué animal será?</h1>
-<p id="info" aria-live="polite">Gira el carrete y adivina el animal del centro.</p>
-<div class="row"><button id="hint" hidden><svg class="print" aria-hidden="true" viewBox="0 0 150 120"><defs><linearGradient id="hintcolor" x2="0" y2="1"><stop stop-color="#abffff"/><stop offset=".45" stop-color="#25c3f5"/><stop offset="1" stop-color="#067bb6"/></linearGradient><g id="hintshape"><path d="M22 89C22 72 38 68 48 57Q75 29 102 57C112 68 128 72 128 89Q128 118 92 111Q75 107 58 111Q22 118 22 89Z"/><ellipse cx="15" cy="51" rx="12.5" ry="17" transform="rotate(-29 15 51)"/><ellipse cx="40" cy="28" rx="12.5" ry="17" transform="rotate(-15 40 28)"/><ellipse cx="75" cy="20" rx="12.5" ry="17" transform="rotate(0 75 20)"/><ellipse cx="110" cy="28" rx="12.5" ry="17" transform="rotate(15 110 28)"/><ellipse cx="135" cy="51" rx="12.5" ry="17" transform="rotate(29 135 51)"/></g></defs><use href="#hintshape" fill="#06476e" stroke="#06243e" stroke-width="6" y="6"/><use href="#hintshape" fill="url(#hintcolor)" stroke="#06243e" stroke-width="3"/><path stroke="white" opacity=".8" fill="none" stroke-width="4" stroke-linecap="round" d="M8 48q0-5 3-6M33 25q0-5 4-6M68 16q1-5 5-6M103 24q1-5 6-7M129 47q1-5 6-6M58 56q10-9 22-7"/></svg><svg viewBox="0 0 60 60"><path fill="#fff47a" stroke="#673613" stroke-width="3" d="M23 45C23 36 13 36 13 23A17 17 0 1 1 47 23C47 36 37 36 37 45Z"/><path stroke="white" fill="none" stroke-width="4" stroke-linecap="round" d="M20 22Q20 15 27 14M22 48h16M26 54h8M3 22h4M53 22h4M6 4l5 6M49 10l5-6"/></svg>Pista</button><button id="action"><svg class="print" aria-hidden="true" viewBox="0 0 150 120"><defs><linearGradient id="actioncolor" x2="0" y2="1"><stop stop-color="#fff9aa"/><stop offset=".45" stop-color="#ffcc1a"/><stop offset="1" stop-color="#ff900d"/></linearGradient><g id="actionshape"><path d="M22 89C22 72 38 68 48 57Q75 29 102 57C112 68 128 72 128 89Q128 118 92 111Q75 107 58 111Q22 118 22 89Z"/><ellipse cx="15" cy="51" rx="12.5" ry="17" transform="rotate(-29 15 51)"/><ellipse cx="40" cy="28" rx="12.5" ry="17" transform="rotate(-15 40 28)"/><ellipse cx="75" cy="20" rx="12.5" ry="17" transform="rotate(0 75 20)"/><ellipse cx="110" cy="28" rx="12.5" ry="17" transform="rotate(15 110 28)"/><ellipse cx="135" cy="51" rx="12.5" ry="17" transform="rotate(29 135 51)"/></g></defs><use href="#actionshape" fill="#bb500c" stroke="#482015" stroke-width="6" y="6"/><use href="#actionshape" fill="url(#actioncolor)" stroke="#482015" stroke-width="3"/><path stroke="white" opacity=".8" fill="none" stroke-width="4" stroke-linecap="round" d="M8 48q0-5 3-6M33 25q0-5 4-6M68 16q1-5 5-6M103 24q1-5 6-7M129 47q1-5 6-6M58 56q10-9 22-7"/></svg><svg viewBox="0 0 60 60" aria-hidden="true"><g fill="#fffbea" stroke="#793508" stroke-width="3" stroke-linejoin="round"><path class="play" d="M13 10Q13 3 21 7L52 26Q58 30 52 35L21 54Q13 58 13 50Z"/><rect class="stop" x="9" y="9" width="42" height="42" rx="9"/><g class="eye"><path d="M2 30Q30 -10 58 30Q30 70 2 30Z"/><circle cx="30" cy="30" r="11" fill="#1c544d"/><circle cx="34" cy="26" r="4" stroke="none"/></g><path class="again" d="M50 24A22 22 0 1 0 51 39L40 36A11 11 0 1 1 40 24L31 24 48 39 58 17Z"/></g></svg><span id="caption">Girar</span></button></div></section></main>
+<section><small id="statusLine"></small><h1 id="titleLine" aria-live="polite"></h1>
+<p id="info" aria-live="polite"></p>
+<div class="row"><button id="hint" aria-label="Pedir pista" hidden><svg class="print" aria-hidden="true" viewBox="0 0 150 120"><defs><linearGradient id="hintcolor" x2="0" y2="1"><stop stop-color="#abffff"/><stop offset=".45" stop-color="#25c3f5"/><stop offset="1" stop-color="#067bb6"/></linearGradient><g id="hintshape"><path d="M22 89C22 72 38 68 48 57Q75 29 102 57C112 68 128 72 128 89Q128 118 92 111Q75 107 58 111Q22 118 22 89Z"/><ellipse cx="15" cy="51" rx="12.5" ry="17" transform="rotate(-29 15 51)"/><ellipse cx="40" cy="28" rx="12.5" ry="17" transform="rotate(-15 40 28)"/><ellipse cx="75" cy="20" rx="12.5" ry="17" transform="rotate(0 75 20)"/><ellipse cx="110" cy="28" rx="12.5" ry="17" transform="rotate(15 110 28)"/><ellipse cx="135" cy="51" rx="12.5" ry="17" transform="rotate(29 135 51)"/></g></defs><use href="#hintshape" fill="#06476e" stroke="#06243e" stroke-width="6" y="6"/><use href="#hintshape" fill="url(#hintcolor)" stroke="#06243e" stroke-width="3"/><path stroke="white" opacity=".8" fill="none" stroke-width="4" stroke-linecap="round" d="M8 48q0-5 3-6M33 25q0-5 4-6M68 16q1-5 5-6M103 24q1-5 6-7M129 47q1-5 6-6M58 56q10-9 22-7"/></svg></button><button id="action" aria-label="Girar el carrete"><svg class="print" aria-hidden="true" viewBox="0 0 150 120"><defs><linearGradient id="actioncolor" x2="0" y2="1"><stop stop-color="#fff9aa"/><stop offset=".45" stop-color="#ffcc1a"/><stop offset="1" stop-color="#ff900d"/></linearGradient><g id="actionshape"><path d="M22 89C22 72 38 68 48 57Q75 29 102 57C112 68 128 72 128 89Q128 118 92 111Q75 107 58 111Q22 118 22 89Z"/><ellipse cx="15" cy="51" rx="12.5" ry="17" transform="rotate(-29 15 51)"/><ellipse cx="40" cy="28" rx="12.5" ry="17" transform="rotate(-15 40 28)"/><ellipse cx="75" cy="20" rx="12.5" ry="17" transform="rotate(0 75 20)"/><ellipse cx="110" cy="28" rx="12.5" ry="17" transform="rotate(15 110 28)"/><ellipse cx="135" cy="51" rx="12.5" ry="17" transform="rotate(29 135 51)"/></g></defs><use href="#actionshape" fill="#bb500c" stroke="#482015" stroke-width="6" y="6"/><use href="#actionshape" fill="url(#actioncolor)" stroke="#482015" stroke-width="3"/><path stroke="white" opacity=".8" fill="none" stroke-width="4" stroke-linecap="round" d="M8 48q0-5 3-6M33 25q0-5 4-6M68 16q1-5 5-6M103 24q1-5 6-7M129 47q1-5 6-6M58 56q10-9 22-7"/></svg></button></div></section></main>
 <dialog id="album"><div class="row"><h2>Mi álbum</h2><button id="closeAlbum">Volver al juego</button></div><div id="grid"></div><details><summary>Créditos de las fotos</summary>Animal Game · Fotos CC0 de Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Quokka-Melbourne-Zoo-20070224-073.jpg">Quokka, Gary Houston</a> · <a href="https://commons.wikimedia.org/wiki/File:Witgezichtsaki_(214809967).jpeg">Sakí, Ruben Frencken</a><br>Wikimedia Commons · Dominio público y CC0 · <a href="https://commons.wikimedia.org/wiki/File:Sleeping_lion.jpg">lion</a> · <a href="https://commons.wikimedia.org/wiki/File:Tiger(2).JPG">tiger</a> · <a href="https://commons.wikimedia.org/wiki/File:Hippopotamus_Namibia.jpg">hippo</a> · <a href="https://commons.wikimedia.org/wiki/File:Caribbean_flamingo_at_the_Sao_Paulo_Zoo.jpg">flamingo</a> · <a href="https://commons.wikimedia.org/wiki/File:Panda_at_Smithsonian_zoo.jpg">panda</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue-billed-Duck-Melbourne-Zoo-20070224-021.jpg">duck</a> · <a href="https://commons.wikimedia.org/wiki/File:Gentoo_penguin_in_Edinburgh_Zoo_01.jpg">penguin</a> · <a href="https://commons.wikimedia.org/wiki/File:Taif_Zoo_Goat.jpg">goat</a></details></dialog>
 <dialog id="panel"><h2>Tu expedición</h2>
 <label>Duración del giro<select id="speed"><option value="1">1 segundo</option><option value="3" selected>3 segundos</option><option value="5">5 segundos</option><option value="8">8 segundos</option><option value="10">10 segundos</option></select></label>
-<label>Juego<select id="challenge"><option value="mime">Imitar animales</option><option value="easy">Adivinar · conocidos</option><option value="all">Adivinar · todos</option><option value="rare">Reto experto</option></select></label><p>En mímica, todos imitáis al animal del centro. En los otros modos, adivináis su nombre.</p><button id="done">Guardar y jugar</button></dialog>
+<label>Juego<select id="challenge"><option value="mime">Imitar animales</option><option value="easy">Adivinar · conocidos</option><option value="all">Adivinar · todos</option><option value="rare">Reto experto</option></select></label><button id="done">Guardar y jugar</button></dialog>
 <script>
 const animals=[
  [
@@ -659,16 +683,14 @@ let saved={};try{saved=JSON.parse(localStorage.getItem(key))||{}}catch{}
 let seen=(saved.seen||[]).filter(id=>animals.some(a=>a[0]===id)),last=saved.last,phase='ready',current,timer;
 const rare='quokka saki okapi aardvark coati dugong musk_ox peccary warthog ermine opossum tapir'.split(' ');
 const collection=new Set(saved.collection||seen),challenge=$('challenge');
-const acts={"puppy": "Mueve la cola y ladra dos veces. ¡Guau, guau!", "cat": "Estira la espalda y lámete una patita imaginaria.", "bunny": "Hazte orejas con las manos y da dos saltitos.", "mare": "Trota en el sitio y haz sonar los cascos con la lengua.", "pig": "Levanta la punta de la nariz y gruñe. ¡Oinc, oinc!", "highland_cow": "Haz cuernos con los dedos y muge muy despacio.", "bear": "Levanta las garras y camina con pasos pesados.", "camel": "Forma una joroba con los brazos y balancea el cuello.", "parakeet": "Bate las alas y repite lo que diga otro jugador.", "crocodile": "Abre y cierra los brazos como unas mandíbulas enormes.", "ram": "Dibuja cuernos en espiral junto a tus orejas y bala.", "bumble_bee": "Mueve las alas muy rápido y zumba de flor en flor.", "lion": "Sacude tu melena y suelta un gran rugido.", "tiger": "Acecha de puntillas y enseña tus garras.", "hippo": "Asoma los ojos por encima del agua y abre mucho la boca.", "flamingo": "Dobla una rodilla y curva un brazo como un cuello largo.", "panda": "Siéntate y mastica una caña de bambú imaginaria.", "duck": "Junta las manos como un pico y anda haciendo «cuac, cuac».", "penguin": "Pega los brazos al cuerpo y camina de lado a lado.", "goat": "Pon dos cuernos con los dedos y bala desde una montaña.", "giraffe": "Estira el cuello para comer las hojas más altas.", "koala": "Abraza un árbol imaginario y echa una cabezadita.", "zebra": "Trota en el sitio y sacude la crin.", "elephant": "Usa un brazo como trompa y lanza agua al aire.", "kangaroo": "Recoge las patitas y da dos saltos con los pies juntos.", "turtle": "Camina muy despacio y esconde la cabeza entre los hombros.", "polar_bear": "Camina sobre el hielo y olfatea el aire.", "hedgehog": "Hazte una bolita y saca las púas con los dedos.", "gorilla": "Infla el pecho y mueve los puños delante de él.", "rhinoceros": "Pon un cuerno sobre tu nariz y resopla.", "walrus": "Forma dos colmillos con los dedos y aplaude con las aletas.", "otter": "Imagina que flotas boca arriba y abre una concha en tu barriga.", "cheetah": "Corre muy rápido sin moverte del sitio.", "raccoon": "Hazte un antifaz con las manos y busca comida.", "whale": "Sube a la superficie y sopla como un surtidor.", "squirrel": "Sujeta una nuez entre las manos y mordisquéala.", "reindeer": "Abre las manos sobre la cabeza como astas y trota.", "jaguar": "Agáchate y avanza sigiloso por la selva.", "leopard": "Trepa por un árbol imaginario y descansa en una rama.", "chimpanzee": "Balancea los brazos y pela un plátano imaginario.", "chicken": "Dobla los codos, bate las alas y cacarea.", "burro": "Levanta dos orejas largas y rebuzna. ¡Iiii, aaa!", "snowy_owl": "Abre mucho los ojos y ulula. ¡Uuuh, uuuh!", "toad": "Infla los mofletes y da un saltito. ¡Croac!"};
+const acts={'puppy': 1, 'cat': 1, 'bunny': 1, 'mare': 1, 'pig': 1, 'highland_cow': 1, 'bear': 1, 'camel': 1, 'parakeet': 1, 'crocodile': 1, 'ram': 1, 'bumble_bee': 1, 'lion': 1, 'tiger': 1, 'hippo': 1, 'flamingo': 1, 'panda': 1, 'duck': 1, 'penguin': 1, 'goat': 1, 'giraffe': 1, 'koala': 1, 'zebra': 1, 'elephant': 1, 'kangaroo': 1, 'turtle': 1, 'polar_bear': 1, 'hedgehog': 1, 'gorilla': 1, 'rhinoceros': 1, 'walrus': 1, 'otter': 1, 'cheetah': 1, 'raccoon': 1, 'whale': 1, 'squirrel': 1, 'reindeer': 1, 'jaguar': 1, 'leopard': 1, 'chimpanzee': 1, 'chicken': 1, 'burro': 1, 'snowy_owl': 1, 'toad': 1};
 const familiar=animals.filter(a=>acts[a[0]]);
 const basic=()=>['mime','easy'].includes(challenge.value);
 let familySeen=saved.familySeen||[];
 if(saved.version===3)challenge.value=saved.challenge;
 function intro(){
  const mime=challenge.value==='mime';
- titleLine.textContent=mime?'¡A imitar!':'¿Qué animal será?';
- statusLine.textContent=challenge.options[challenge.selectedIndex].text;
- info.textContent=mime?'Cuando pare el carrete, ¡todos a imitar al animal del centro!':'Gira el carrete y adivina el animal del centro.';
+ titleLine.textContent=info.textContent='';
  paint(['pig','duck','puppy','lion','penguin','cat','tiger'].map(id=>animals.find(a=>a[0]===id)))
 }
 
@@ -700,14 +722,14 @@ function shuffle(list){
 intro();stats();
 for(const a of animals){let im=new Image();im.src=a[4]}
 function step(kind,label){
- document.body.dataset.step=kind;$('caption').textContent=label
+ document.body.dataset.step=kind;action.setAttribute('aria-label',kind==='guess'?'Ver nombre':kind==='spin'?'Girando':kind==='answer'?'Otro animal':label)
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  if(kind==='guess')$('frame').animate([{transform:'scale(1.05)'},{transform:'scale(.98)'},{transform:'none'}],{duration:350});
 
 }
 function spin(){
- document.body.classList.remove('answer');phase='spin';$('settings').disabled=true;step('spin','Parar');hint.hidden=true;
- titleLine.textContent='¡Allá vamos!';statusLine.textContent='BUSCANDO ANIMAL';info.textContent='Puedes parar el carrete cuando quieras.';
+ document.body.classList.remove('answer');phase='spin';action.disabled=true;$('settings').disabled=true;step('spin','Girando');hint.hidden=true;
+ titleLine.textContent=info.textContent='';
  const expert=challenge.value==='rare',choices=basic()?familiar:expert?animals.filter(a=>rare.includes(a[0])):animals;
  const cycle=basic()?familySeen:expert?expertSeen:seen;
  if(cycle.length===choices.length)cycle.length=0;
@@ -728,16 +750,25 @@ async function stopSpin(){
  phase='loading';motion.cancel();paint(strip.slice(-7));action.disabled=true;step('spin','Cargando');
  try{await mid.decode()}catch{phase='ready';action.disabled=false;step('ready','Reintentar');info.textContent='La foto no se ha cargado. Comprueba la conexión.';$('settings').disabled=false;return}
  action.disabled=false;if(challenge.value==='mime'){reveal();return}phase='guess';step('guess','Ver');hint.hidden=false;hint.disabled=false;
- titleLine.textContent='¿Quién soy?';statusLine.textContent='MIRA LA FOTO CENTRAL';info.textContent='Di mi nombre en voz alta.';
+ titleLine.textContent='¿Quién soy?';info.textContent='';
 }
-hint.onclick=()=>{hint.hidden=true;statusLine.textContent='TU PISTA';info.textContent=current[2];action.focus({preventScroll:true})};
+hint.onclick=()=>{hint.hidden=true;info.textContent=current[2];action.focus({preventScroll:true})};
+function fitName(){
+ const narrow=matchMedia('(max-height:560px) and (orientation:landscape)').matches;
+ const ctx=document.createElement('canvas').getContext('2d');ctx.font='100px Lilita,system-ui';
+ const width=ctx.measureText(titleLine.textContent.toUpperCase()).width;
+ titleLine.style.setProperty('--fit',Math.min(20,(narrow?4390:9210)/(width+150))+'vw')
+}
+window.addEventListener('resize',()=>{if(phase==='answer')fitName()});
+document.fonts.ready.then(()=>{if(phase==='answer')fitName()});
 function reveal(){phase='answer';document.body.classList.add('answer');mid.alt=current[1];hint.hidden=true;
- titleLine.textContent=current[1][0].toUpperCase()+current[1].slice(1);last=current[0];const mime=challenge.value==='mime';info.textContent=mime?acts[last]:current[3];statusLine.textContent=mime?'¡AHORA TÚ!':'';if(basic()&&!familySeen.includes(last))familySeen.push(last);
+ titleLine.textContent=current[1];last=current[0];info.textContent='';
+ fitName();if(basic()&&!familySeen.includes(last))familySeen.push(last);
  collection.add(last);
  if(!seen.includes(last))seen.push(last);
  if(rare.includes(last)&&!expertSeen.includes(last))expertSeen.push(last);
  
  save();stats();
  step('answer','Otro');$('settings').disabled=false}
-action.onclick=()=>{if(phase==='spin')stopSpin();else if(phase==='guess')reveal();else if(phase!=='loading'){spin()}};
+action.onclick=()=>{if(action.disabled)return;if(phase==='guess')reveal();else if(phase==='ready'||phase==='answer')spin()};
 </script></html>
