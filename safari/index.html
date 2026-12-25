@@ -124,6 +124,14 @@ body[data-step=guess] #info:not(:empty){font-size:clamp(13px,3.8svh,17px)}
 @media(max-height:560px) and (orientation:landscape){
 body[data-step=guess] #info:not(:empty){border-radius:16px;background:#023230dc;padding:5px 8px;line-height:1.13}
 }
+#duration{margin:18px 0;padding:12px 0;border:0;min-width:0}
+#duration legend{font-size:clamp(18px,4vw,25px);padding:0;text-align:center;width:100%}
+.duration-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.duration-options button{min-height:54px;padding:8px 4px;font-size:clamp(19px,5vw,25px);font-variant-numeric:tabular-nums}
+.duration-options button[aria-pressed="true"]{color:#482314;background:linear-gradient(#fff596,#ffb629);border-color:#482314;box-shadow:inset 0 3px #fff9bb,0 4px #a84c19}
+#duration p{font:600 14px/1.3 system-ui;margin:13px 0 0;color:#e3f5e8}
+@media(min-width:540px){.duration-options{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-height:480px) and (orientation:landscape){#panel{width:min(94%,560px);padding:10px}#duration{margin:8px 0;padding:0}.duration-options{grid-template-columns:repeat(5,minmax(0,1fr))}.duration-options button{min-height:44px;font-size:18px}#duration p{margin:6px 0}#panel h2{font-size:24px}#panel #count,#panel #done{margin:6px auto;height:44px;min-height:44px;font-size:18px;padding:8px 16px}}
 </style><!--Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), with Reserved Font Names "Lilita One"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -235,9 +243,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <button data-level="all">Normal <em>Todos los animales</em></button>
 <button data-level="rare">Difícil <em>Animales poco conocidos</em></button></div>
 <button id="back">Volver</button></dialog>
-<dialog id="panel"><h2>Ajustes</h2>
-<label>Duración del giro<select id="speed"><option value="1">1 segundo</option><option value="3" selected>3 segundos</option><option value="5">5 segundos</option><option value="8">8 segundos</option><option value="10">10 segundos</option></select></label>
-<button id="count">Ver álbum</button><button id="done">Guardar</button></dialog>
+<dialog id="panel" aria-labelledby="settingsTitle"><h2 id="settingsTitle">Ajustes</h2>
+<fieldset id="duration"><legend>Duración del giro</legend>
+<input id="speed" type="hidden" value="3">
+<div class="duration-options"><button type="button" data-seconds="1" aria-label="1 segundo" aria-pressed="false">1 s</button><button type="button" data-seconds="3" aria-label="3 segundos" aria-pressed="false">3 s</button><button type="button" data-seconds="5" aria-label="5 segundos" aria-pressed="false">5 s</button><button type="button" data-seconds="8" aria-label="8 segundos" aria-pressed="false">8 s</button><button type="button" data-seconds="10" aria-label="10 segundos" aria-pressed="false">10 s</button></div><p>Se aplica al siguiente giro.</p></fieldset>
+<button id="count">Ver álbum</button><button id="done">Listo</button></dialog>
 <script src="./fauna-v5-0.js"></script>
 <script src="./fauna-v5-1.js"></script>
 <script src="./fauna-v5-2.js"></script>
@@ -1024,10 +1034,13 @@ function intro(){
  titleLine.textContent=info.textContent='';
  paint(shuffle(group().slice()).slice(0,7))
 }
-if(saved.speed)speed.value=saved.speed;
+const durationButtons=[...$('duration').querySelectorAll('[data-seconds]')];
+const validSpeed=value=>durationButtons.some(button=>button.dataset.seconds===String(value))?String(value):'3';
+speed.value=validSpeed(saved.speed);
 function save(){try{localStorage.setItem(key,JSON.stringify({version:5,difficulty,rounds,recent,last,speed:speed.value,challenge:challenge.value,collection:[...collection]}))}catch{}}
 function stats(){
  $('mode').textContent=speed.value+' s';
+ for(const button of durationButtons)button.setAttribute('aria-pressed',String(button.dataset.seconds===speed.value));
  $('activeGame').textContent=challenge.value==='mime'?'Imitar':'Adivinar · '+names[difficulty];
 }
 const choose=$('choose'),levels=$('levels');
@@ -1049,10 +1062,12 @@ function selectGame(mode){
  if(mode!=='mime')difficulty=mode;
  document.body.classList.remove('answer');phase='ready';hint.hidden=true;step('ready','Girar');intro();save();stats();
 }
-let beforeSpeed;
-$('done').onclick=()=>{panel.close();save();stats()};
-panel.oncancel=()=>{speed.value=beforeSpeed};
-$('settings').onclick=()=>{beforeSpeed=speed.value;panel.showModal()};
+for(const button of durationButtons)button.onclick=()=>{
+ speed.value=validSpeed(button.dataset.seconds);
+ save();stats();
+};
+$('done').onclick=()=>panel.close();
+$('settings').onclick=()=>{stats();panel.showModal()};
 $('count').onclick=()=>{
  $('grid').replaceChildren(...[...animals].sort((a,b)=>Number(collection.has(b[0]))-Number(collection.has(a[0]))).map(a=>{
  const el=document.createElement('article');
@@ -1076,7 +1091,7 @@ function shuffle(list){
 intro();stats();
 for(const a of animals){let im=new Image();im.src=a[4]}
 function step(kind,label){
- $('games').disabled=kind==='spin';document.body.dataset.step=kind;action.setAttribute('aria-label',kind==='guess'?'Ver nombre':kind==='spin'?'Girando':kind==='answer'?'Otro animal':label)
+ $('games').disabled=$('settings').disabled=kind==='spin';document.body.dataset.step=kind;action.setAttribute('aria-label',kind==='guess'?'Ver nombre':kind==='spin'?'Girando':kind==='answer'?'Otro animal':label)
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  if(kind==='guess')$('frame').animate([{transform:'scale(1.05)'},{transform:'scale(.98)'},{transform:'none'}],{duration:350});
 
@@ -1118,11 +1133,11 @@ function buildReel(choices,target,n){
  return list;
 }
 function spin(){
- document.body.classList.remove('answer');phase='spin';action.disabled=true;$('settings').disabled=true;step('spin','Girando');hint.hidden=true;
+ document.body.classList.remove('answer');phase='spin';action.disabled=true;step('spin','Girando');hint.hidden=true;
  titleLine.textContent=info.textContent='';
  const choices=group(),mode=challenge.value;
  current=nextAnimal(choices,mode);
- const profile=spinProfile(Number(speed.value));
+ const profile=spinProfile(Number(validSpeed(speed.value)));
  const list=buildReel(choices,current,profile.frames);
  paint(list);
  const pos=i=>'translateX('+(-100*(3.5+i)/list.length)+'%)';
@@ -1135,7 +1150,7 @@ function spin(){
 async function stopSpin(){
  if(phase!=='spin')return;
  phase='loading';motion.cancel();paint(strip.slice(-7));action.disabled=true;step('spin','Cargando');
- try{await mid.decode()}catch{phase='ready';action.disabled=false;step('ready','Reintentar');info.textContent='La foto no se ha cargado. Comprueba la conexión.';$('settings').disabled=false;return}
+ try{await mid.decode()}catch{phase='ready';action.disabled=false;step('ready','Reintentar');info.textContent='La foto no se ha cargado. Comprueba la conexión.';return}
  const mode=challenge.value;
  (rounds[mode]??=[]).push(current[0]);
  recent[mode]=[...(recent[mode]||[]),current[0]].slice(-Math.floor(group().length/2));
@@ -1156,6 +1171,6 @@ function reveal(){phase='answer';document.body.classList.add('answer');mid.alt=c
  titleLine.textContent=current[1];last=current[0];info.textContent='';
  fitName();collection.add(last);
  save();stats();
- step('answer','Otro');$('settings').disabled=false}
+ step('answer','Otro')}
 action.onclick=()=>{if(action.disabled)return;if(phase==='guess')reveal();else if(phase==='ready'||phase==='answer')spin()};
 </script></html>
