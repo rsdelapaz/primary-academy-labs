@@ -86,7 +86,7 @@ body #action:disabled,body #action:active,body #hint:active{transform:translateY
 body #action:disabled .print{filter:saturate(.55) brightness(.7)}
 #action:disabled:before{display:none}
 #action:disabled use:first-of-type{transform:translateY(-5px)}
-body[data-step=guess] #titleLine{height:calc(var(--space)*.65)}
+
 #info:not(:empty){min-height:0;font-size:clamp(14px,2svh,19px);margin:0 auto}
 @media(max-height:700px){#action{--size:min(20svh,41vw)}}
 @media(max-height:560px) and (orientation:landscape){section{--space:24svh}#action{--size:min(33svh,19vw)}#hint{--size:min(25svh,14vw)}.answer #titleLine{font-size:min(var(--fit),14svh)}}
@@ -103,9 +103,27 @@ body #hint svg:not(.print){width:1.9em;height:1.9em}
 body #hint:before{display:none}
 body[data-step=guess] #info:not(:empty){font-size:clamp(14px,2.1svh,20px);line-height:1.2;max-width:640px;margin:0 auto}
 body[data-step=guess]:has(#hint[hidden]) #titleLine{display:none}
-body[data-step=guess]:has(#hint[hidden]) #action{--size:min(16svh,32vw)}
-body[data-step=guess]:has(#hint[hidden]) section{padding-top:10px}
-@media(max-height:560px) and (orientation:landscape){body[data-step=guess]:has(#hint[hidden]) #action{--size:26svh}}
+
+
+@media(max-height:560px) and (orientation:landscape){}
+/* The name and the clue occupy the same space. The buzzer has a separate, fixed slot. */
+body section{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:var(--space) auto;justify-items:center;align-items:center;width:100%;padding:0 10px}
+section #titleLine,section #info{grid-area:1/1}
+section .row{grid-area:2/1;position:relative;width:100%;align-items:center}
+body #action{transform:none!important;transition:filter .14s}
+body #action:not(:disabled) .print{animation:lightup 2.45s ease-in-out infinite}
+@keyframes lightup{0%,55%,100%{filter:brightness(1)}70%,92%{filter:brightness(1.23) drop-shadow(0 0 5px #ffd549)}82%{filter:brightness(1.04)}}
+body #hint{position:absolute;right:calc(50% + min(12.5svh,27.5vw,127.5px) + clamp(6px,3vw,34px));width:clamp(58px,18vw,92px);font-size:clamp(16px,2.4svh,21px);padding:4px 5px 7px}
+body[data-step=guess] #info:not(:empty){font-size:clamp(13px,2.1svh,20px);line-height:1.16;text-wrap:pretty}
+@media(max-height:700px){body #hint{right:calc(50% + min(12.5svh,25.625vw) + 8px)}}
+@media(max-height:560px) and (orientation:landscape){
+body #hint{right:calc(50% + min(20.625svh,11.875vw) + 8px);width:clamp(54px,10vw,76px)}
+body section{--space:29svh}
+body[data-step=guess] #info:not(:empty){font-size:clamp(13px,3.8svh,17px)}
+}
+@media(max-height:560px) and (orientation:landscape){
+body[data-step=guess] #info:not(:empty){border-radius:16px;background:#023230dc;padding:5px 8px;line-height:1.13}
+}
 </style><!--Copyright (c) 2011 Juan Montoreano (juan@remolacha.biz), with Reserved Font Names "Lilita One"
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
@@ -209,7 +227,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section><small id="statusLine"></small><h1 id="titleLine" aria-live="polite"></h1>
 <p id="info" aria-live="polite"></p>
 <div class="row"><button id="hint" hidden aria-label="Pedir pista"><svg viewBox="0 0 56 60" aria-hidden="true"><path fill="#ffe845" stroke="#743508" stroke-width="3" d="M20 43C20 36 11 34 11 22A17 17 0 1 1 45 22C45 34 36 36 36 43Z"/><path stroke="#fff9cd" fill="none" stroke-width="4" stroke-linecap="round" d="M18 22Q18 14 26 12M21 47h14M24 53h8M3 19h2M51 19h2M5 5l4 4M47 9l4-4"/></svg>Pista</button><button id="action" aria-label="Girar el carrete"><svg class="print" aria-hidden="true" viewBox="0 0 150 120"><defs><linearGradient id="actioncolor" x2="0" y2="1"><stop stop-color="#fff9aa"/><stop offset=".45" stop-color="#ffcc1a"/><stop offset="1" stop-color="#ff900d"/></linearGradient><g id="actionshape"><path d="M22 89C22 72 38 68 48 57Q75 29 102 57C112 68 128 72 128 89Q128 118 92 111Q75 107 58 111Q22 118 22 89Z"/><ellipse cx="15" cy="51" rx="12.5" ry="17" transform="rotate(-29 15 51)"/><ellipse cx="40" cy="28" rx="12.5" ry="17" transform="rotate(-15 40 28)"/><ellipse cx="75" cy="20" rx="12.5" ry="17" transform="rotate(0 75 20)"/><ellipse cx="110" cy="28" rx="12.5" ry="17" transform="rotate(15 110 28)"/><ellipse cx="135" cy="51" rx="12.5" ry="17" transform="rotate(29 135 51)"/></g></defs><use href="#actionshape" fill="#bb500c" stroke="#482015" stroke-width="6" y="6"/><use href="#actionshape" fill="url(#actioncolor)" stroke="#482015" stroke-width="3"/><path stroke="white" opacity=".8" fill="none" stroke-width="4" stroke-linecap="round" d="M8 48q0-5 3-6M33 25q0-5 4-6M68 16q1-5 5-6M103 24q1-5 6-7M129 47q1-5 6-6M58 56q10-9 22-7"/></svg></button></div></section></main>
-<dialog id="album"><div class="row"><h2>Mi álbum</h2><button id="closeAlbum">Volver al juego</button></div><div id="grid"></div><details><summary>Créditos de las fotos</summary>Animal Game · Fotos CC0 de Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Quokka-Melbourne-Zoo-20070224-073.jpg">Quokka, Gary Houston</a> · <a href="https://commons.wikimedia.org/wiki/File:Witgezichtsaki_(214809967).jpeg">Sakí, Ruben Frencken</a><br>Wikimedia Commons · Dominio público y CC0 · <a href="https://commons.wikimedia.org/wiki/File:Sleeping_lion.jpg">lion</a> · <a href="https://commons.wikimedia.org/wiki/File:Tiger(2).JPG">tiger</a> · <a href="https://commons.wikimedia.org/wiki/File:Hippopotamus_Namibia.jpg">hippo</a> · <a href="https://commons.wikimedia.org/wiki/File:Caribbean_flamingo_at_the_Sao_Paulo_Zoo.jpg">flamingo</a> · <a href="https://commons.wikimedia.org/wiki/File:Panda_at_Smithsonian_zoo.jpg">panda</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue-billed-Duck-Melbourne-Zoo-20070224-021.jpg">duck</a> · <a href="https://commons.wikimedia.org/wiki/File:Gentoo_penguin_in_Edinburgh_Zoo_01.jpg">penguin</a> · <a href="https://commons.wikimedia.org/wiki/File:Taif_Zoo_Goat.jpg">goat</a><br>Fotos adicionales de Wikimedia Commons · CC0 y dominio público · <a href="https://commons.wikimedia.org/wiki/File:Nagoya_Aquarium_beluga_%282%29.jpg">ballena beluga</a> · <a href="https://commons.wikimedia.org/wiki/File:Manatee_at_Ocean_Expo_Park.jpg">manatí</a> · <a href="https://commons.wikimedia.org/wiki/File:Monodon_monoceros_pod.jpg">narval</a> · <a href="https://commons.wikimedia.org/wiki/File:Dendrobates_tinctorius_%22azureus%22.jpg">rana flecha azul</a> · <a href="https://commons.wikimedia.org/wiki/File:Arctic_wolf_%28Canis_lupus_arctos%29_%28cropped_1%29.jpg">lobo</a> · <a href="https://commons.wikimedia.org/wiki/File:Two_Monarch_Butterflies.jpg">mariposa</a> · <a href="https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-15-fws.jpg">mariquita</a> · <a href="https://commons.wikimedia.org/wiki/File:TheAxolotl.jpg">ajolote</a> · <a href="https://commons.wikimedia.org/wiki/File:Red_panda_-_51696690380.jpg">panda rojo</a> · <a href="https://commons.wikimedia.org/wiki/File:Meercat.jpg">suricata</a> · <a href="https://commons.wikimedia.org/wiki/File:Binturong%2C_Northumberland_College_Zoo.jpg">binturong</a> · <a href="https://commons.wikimedia.org/wiki/File:Bottlenose_Dolphin.jpg">delfín</a> · <a href="https://commons.wikimedia.org/wiki/File:Guinea_pig_2015.jpg">cobaya</a> · <a href="https://commons.wikimedia.org/wiki/File:A_curious_Capuchin_monkey_perched_on_a_branch.jpg">mono capuchino</a> · <a href="https://commons.wikimedia.org/wiki/File:California_sea_lions_at_Smithsonian.jpg">león marino</a> · <a href="https://commons.wikimedia.org/wiki/File:Red_fox_%2848324393191%29.jpg">zorro</a> · <a href="https://commons.wikimedia.org/wiki/File:Pygmy_Kingfisher_photo_taken_in_Entebbe_Uganda_ENTEBBE_BIRDING_CLUB.jpg">martín pescador</a> · <a href="https://commons.wikimedia.org/wiki/File:Close_up_of_Black_swan.JPG">cisne negro</a> · <a href="https://commons.wikimedia.org/wiki/File:Alpaca_Image_2024-09-24_at_5.15.05_PM.jpg">alpaca</a> · <a href="https://commons.wikimedia.org/wiki/File:Hamster_in_the_yard.jpg">hámster</a> · <a href="https://commons.wikimedia.org/wiki/File:Tarantula_Spider.jpg">tarántula</a> · <a href="https://commons.wikimedia.org/wiki/File:A_scorpion.jpg">escorpión</a> · <a href="https://commons.wikimedia.org/wiki/File:Snail_photo.jpg">caracol</a> · <a href="https://commons.wikimedia.org/wiki/File:Libellula_cyanea%2C_Weibchen.jpg">libélula</a> · <a href="https://commons.wikimedia.org/wiki/File:Mantis_%282007%29.jpg">mantis religiosa</a> · <a href="https://commons.wikimedia.org/wiki/File:Stingray_IMG_7138.jpg">raya</a> · <a href="https://commons.wikimedia.org/wiki/File:American_Bison_.jpg">bisonte</a> · <a href="https://commons.wikimedia.org/wiki/File:Hyena_%2813558708083%29.jpg">hiena</a> · <a href="https://commons.wikimedia.org/wiki/File:Tanuki_By_Iwanafish-_Cropped.jpg">perro mapache</a> · <a href="https://commons.wikimedia.org/wiki/File:Sloth_in_Tree.jpg">perezoso</a> · <a href="https://commons.wikimedia.org/wiki/File:Peacock-Thiruvananthapuram-Zoo.jpg">pavo real</a> · <a href="https://commons.wikimedia.org/wiki/File:3_orca.jpg">orca</a> · <a href="https://commons.wikimedia.org/wiki/File:A_Jellyfish.jpg">medusa</a> · <a href="https://commons.wikimedia.org/wiki/File:Pacific_seahorse.jpg">caballito de mar</a> · <a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_Cuvier%2C_1797_.jpg">pulpo</a> · <a href="https://commons.wikimedia.org/wiki/File:Channel-billed_Toucan_%2830488649591%29.jpg">tucán</a> · <a href="https://commons.wikimedia.org/wiki/File:Tatou_Safari_de_Peaugres_07082017_4.jpg">armadillo</a></details></dialog>
+<dialog id="album"><div class="row"><h2>Mi álbum</h2><button id="closeAlbum">Volver al juego</button></div><div id="grid"></div><details><summary>Créditos de las fotos</summary>Animal Game · Fotos CC0 de Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Quokka-Melbourne-Zoo-20070224-073.jpg">Quokka, Gary Houston</a> · <a href="https://commons.wikimedia.org/wiki/File:Witgezichtsaki_(214809967).jpeg">Sakí, Ruben Frencken</a><br>Wikimedia Commons · Dominio público y CC0 · <a href="https://commons.wikimedia.org/wiki/File:Sleeping_lion.jpg">lion</a> · <a href="https://commons.wikimedia.org/wiki/File:Tiger(2).JPG">tiger</a> · <a href="https://commons.wikimedia.org/wiki/File:Hippopotamus_Namibia.jpg">hippo</a> · <a href="https://commons.wikimedia.org/wiki/File:Caribbean_flamingo_at_the_Sao_Paulo_Zoo.jpg">flamingo</a> · <a href="https://commons.wikimedia.org/wiki/File:Panda_at_Smithsonian_zoo.jpg">panda</a> · <a href="https://commons.wikimedia.org/wiki/File:Blue-billed-Duck-Melbourne-Zoo-20070224-021.jpg">duck</a> · <a href="https://commons.wikimedia.org/wiki/File:Gentoo_penguin_in_Edinburgh_Zoo_01.jpg">penguin</a> · <a href="https://commons.wikimedia.org/wiki/File:Taif_Zoo_Goat.jpg">goat</a><br>Fotos adicionales de Wikimedia Commons · CC0 y dominio público · <a href="https://commons.wikimedia.org/wiki/File:Nagoya_Aquarium_beluga_%282%29.jpg">ballena beluga</a> · <a href="https://commons.wikimedia.org/wiki/File:Manatee_at_Ocean_Expo_Park.jpg">manatí</a> · <a href="https://commons.wikimedia.org/wiki/File:Monodon_monoceros_pod.jpg">narval</a> · <a href="https://commons.wikimedia.org/wiki/File:Dendrobates_tinctorius_%22azureus%22.jpg">rana flecha azul</a> · <a href="https://commons.wikimedia.org/wiki/File:Arctic_wolf_%28Canis_lupus_arctos%29_%28cropped_1%29.jpg">lobo</a> · <a href="https://commons.wikimedia.org/wiki/File:Two_Monarch_Butterflies.jpg">mariposa</a> · <a href="https://commons.wikimedia.org/wiki/File:Coccinella-septempunctata-15-fws.jpg">mariquita</a> · <a href="https://commons.wikimedia.org/wiki/File:TheAxolotl.jpg">ajolote</a> · <a href="https://commons.wikimedia.org/wiki/File:Red_panda_-_51696690380.jpg">panda rojo</a> · <a href="https://commons.wikimedia.org/wiki/File:Meercat.jpg">suricata</a> · <a href="https://commons.wikimedia.org/wiki/File:Binturong%2C_Northumberland_College_Zoo.jpg">binturong</a> · <a href="https://commons.wikimedia.org/wiki/File:Bottlenose_Dolphin.jpg">delfín</a> · <a href="https://commons.wikimedia.org/wiki/File:Guinea_pig_2015.jpg">cobaya</a> · <a href="https://commons.wikimedia.org/wiki/File:A_curious_Capuchin_monkey_perched_on_a_branch.jpg">mono capuchino</a> · <a href="https://commons.wikimedia.org/wiki/File:California_sea_lions_at_Smithsonian.jpg">león marino</a> · <a href="https://commons.wikimedia.org/wiki/File:Red_fox_%2848324393191%29.jpg">zorro</a> · <a href="https://commons.wikimedia.org/wiki/File:Pygmy_Kingfisher_photo_taken_in_Entebbe_Uganda_ENTEBBE_BIRDING_CLUB.jpg">martín pescador</a> · <a href="https://commons.wikimedia.org/wiki/File:Close_up_of_Black_swan.JPG">cisne negro</a> · <a href="https://commons.wikimedia.org/wiki/File:Alpaca_Image_2024-09-24_at_5.15.05_PM.jpg">alpaca</a> · <a href="https://commons.wikimedia.org/wiki/File:Hamster_in_the_yard.jpg">hámster</a> · <a href="https://commons.wikimedia.org/wiki/File:Tarantula_Spider.jpg">tarántula</a> · <a href="https://commons.wikimedia.org/wiki/File:A_scorpion.jpg">escorpión</a> · <a href="https://commons.wikimedia.org/wiki/File:Snail_photo.jpg">caracol</a> · <a href="https://commons.wikimedia.org/wiki/File:Libellula_cyanea%2C_Weibchen.jpg">libélula</a> · <a href="https://commons.wikimedia.org/wiki/File:Mantis_%282007%29.jpg">mantis religiosa</a> · <a href="https://commons.wikimedia.org/wiki/File:Stingray_IMG_7138.jpg">raya</a> · <a href="https://commons.wikimedia.org/wiki/File:American_Bison_.jpg">bisonte</a> · <a href="https://commons.wikimedia.org/wiki/File:Hyena_%2813558708083%29.jpg">hiena</a> · <a href="https://commons.wikimedia.org/wiki/File:Tanuki_By_Iwanafish-_Cropped.jpg">perro mapache</a> · <a href="https://commons.wikimedia.org/wiki/File:Sloth_in_Tree.jpg">perezoso</a> · <a href="https://commons.wikimedia.org/wiki/File:Peacock-Thiruvananthapuram-Zoo.jpg">pavo real</a> · <a href="https://commons.wikimedia.org/wiki/File:3_orca.jpg">orca</a> · <a href="https://commons.wikimedia.org/wiki/File:A_Jellyfish.jpg">medusa</a> · <a href="https://commons.wikimedia.org/wiki/File:Pacific_seahorse.jpg">caballito de mar</a> · <a href="https://commons.wikimedia.org/wiki/File:Octopus_vulgaris_Cuvier%2C_1797_.jpg">pulpo</a> · <a href="https://commons.wikimedia.org/wiki/File:Channel-billed_Toucan_%2830488649591%29.jpg">tucán</a> · <a href="https://commons.wikimedia.org/wiki/File:Tatou_Safari_de_Peaugres_07082017_4.jpg">armadillo</a><p>Ampliación del catálogo · Fotos de Wikimedia Commons, redimensionadas y convertidas a WebP. Cada imagen conserva su licencia.</p><ul style="text-align:left;line-height:1.65"><li><a href="https://commons.wikimedia.org/wiki/File:Duck-billed_platypus_%28Ornithorhynchus_anatinus%29_Scottsdale.jpg">ornitorrinco</a> · Charles J. Sharp · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Schopfkarakara.jpg">caracara carancho</a> · Andreas Trepte · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:White_shark.jpg">tiburón blanco</a> · English: Pterantula (Terry Goss) at en.wikipedia · <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Great_hammerhead2.jpg">tiburón martillo</a> · Albert kok · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Caracal_on_the_road%2C_early_morning_in_Kgalagadi_%2836173878220%29_%28cropped%29.jpg">caracal</a> · Derek Keats · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Gyps_fulvus_in_flight_-_Spain.jpg">buitre leonado</a> · Pierre Dalous · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:White_Stork.jpg">cigüeña</a> · Andreas Trepte · <a href="https://creativecommons.org/licenses/by-sa/2.5">CC BY-SA 2.5</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Scarlet_macaw_%28Ara_macao_cyanopterus%29_Copan.jpg">guacamayo</a> · Charles J. Sharp · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Schrecklicherpfeilgiftfrosch-01.jpg">rana flecha dorada</a> · Wilfried Berns · <a href="https://creativecommons.org/licenses/by-sa/2.0/de/deed.en">CC BY-SA 2.0 de</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Ring-tailed_lemur_%28Lemur_catta%29.jpg">lémur</a> · Charles J. Sharp · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Nycticebus_pygmaeus_010.jpg">lori perezoso</a> · Dr. K.A.I. Nekaris · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Vulpes_lagopus_in_Iceland_%28cropped_3%29.jpg">zorro de las nieves</a> · Jonatan Pie ( unsplash.com/@r3dmax ) · <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en">CC0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Bald_eagle_about_to_fly_in_Alaska_%282016%29.jpg">águila calva</a> · Andy Morffew from Itchen Abbas, Hampshire, UK · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Gacela_de_Thomson_%28Eudorcas_thomsonii%29%2C_parque_nacional_de_Amboseli%2C_Kenia%2C_2024-05-23%2C_DD_11.jpg">gacela</a> · Diego Delso · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Struthio_camelus_-_Etosha_2014_%283%29.jpg">avestruz</a> · Yathin S Krishnappa · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Lama_Glama.jpg">llama</a> · Fabgonzalo · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sable_antelope_%28Hippotragus_niger%29_adult_male.jpg">antílope</a> · Charles J. Sharp · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Cryptoprocta_Ferox.JPG">fosa</a> · Ran Kirlian · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Tryst_with_Black_Panther.jpg">pantera negra</a> · Darshan Ganapathy · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Mandrillus_sphinx_%28alpha_male%29.jpg">mandril</a> · Hans Hillewaert · <a href="https://creativecommons.org/licenses/by-sa/3.0">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Irbis4.JPG">leopardo de las nieves</a> · Irbis1983 · Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Common_wombat_1.jpg">wombat</a> · Dmitry Brant · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Macropodidae_Macropus_rufogriseus_2.1.jpg">wallaby</a> · NasserHalaweh · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:GreenMorayEel.JPG">morena</a> · Blueag9 · <a href="http://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Sphyraena_barracuda_%28great_barracuda%29_%28San_Salvador_Island%2C_Bahamas%29_1.jpg">barracuda</a> · James St. John · <a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Horned_lanternfish_%28_Diaphus_splendidus_%29.jpg">pez linterna</a> · NOAA&#x27;s Fisheries Collection; SEFSC Pascagoula Laboratory; Collection of Brandi Noble, NOAA/NMFS/SEFSC · Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Falsche_Clownfisch_Amphiprion_ocellaris.jpg">pez payaso</a> · Holger Krisp · <a href="https://creativecommons.org/licenses/by/3.0">CC BY 3.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Paracanthurus_hepatus_%28Regal_Tang%29.jpg">pez cirujano</a> · Adrian Pingstone · Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Oceanografic_Scarlet_Ibis_02.jpg">ibis rojo</a> · Rafa Esteve · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li><li><a href="https://commons.wikimedia.org/wiki/File:Spotted_hyena_%28Crocuta_crocuta%29.jpg">hiena</a> · Charles J. Sharp · <a href="https://creativecommons.org/licenses/by-sa/4.0">CC BY-SA 4.0</a></li></ul></details></dialog>
 <dialog id="choose" aria-labelledby="what"><h2 id="what">¿A qué jugamos?</h2>
 <div class="games"><button id="mime"><span aria-hidden="true">🐒</span>Imitar</button><button id="guessGame"><span aria-hidden="true">🔍</span>Adivinar</button></div>
 <div id="levels" hidden><h3>Dificultad</h3>
@@ -225,8 +243,156 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <script src="./fauna-v5-2.js"></script>
 <script src="./fauna-v5-3.js"></script>
 <script src="./fauna-v5-4.js"></script>
+<script src="./fauna-v6-0.js"></script>
+<script src="./fauna-v6-1.js"></script>
+<script src="./fauna-v6-2.js"></script>
 <script>
 const animals=[
+ [
+  "platypus",
+  "ornitorrinco",
+  "Soy un mamífero australiano que pone huevos. Bajo el agua detecto las señales eléctricas de mis presas."
+ ],
+ [
+  "caracara",
+  "caracara carancho",
+  "Soy un ave rapaz de América del Sur. A menudo busco comida caminando por el suelo y aprovecho lo que dejan otros animales."
+ ],
+ [
+  "white",
+  "tiburón blanco",
+  "Cazo focas en el mar y a veces salto fuera del agua al perseguirlas. Una película famosa lleva mi nombre."
+ ],
+ [
+  "hammer",
+  "tiburón martillo",
+  "Localizo rayas escondidas en la arena. Mi nombre recuerda a una herramienta para clavar."
+ ],
+ [
+  "caracal",
+  "caracal",
+  "Soy un felino que puede saltar muy alto para atrapar aves en pleno vuelo. También me llaman lince del desierto."
+ ],
+ [
+  "vulture",
+  "buitre leonado",
+  "En las sierras de España planeo en círculos y me alimento de animales muertos. Anido en cortados de roca."
+ ],
+ [
+  "stork",
+  "cigüeña",
+  "Construyo nidos enormes en campanarios y en los cuentos llevo bebés a las familias."
+ ],
+ [
+  "macaw",
+  "guacamayo",
+  "Soy un loro de América que rompe nueces muy duras. Mi nombre empieza por «gua»."
+ ],
+ [
+  "gold",
+  "rana flecha dorada",
+  "Vivo en las selvas del Pacífico colombiano. Mi nombre recuerda a un proyectil de arquero y a un metal precioso."
+ ],
+ [
+  "lemur",
+  "lémur",
+  "Soy un primate de Madagascar. Me gusta tomar el sol con los brazos abiertos."
+ ],
+ [
+  "loris",
+  "lori perezoso",
+  "Soy un primate nocturno de Asia que avanza muy despacio entre las ramas. Mi mordedura es venenosa."
+ ],
+ [
+  "arctic",
+  "zorro de las nieves",
+  "Sigo a veces a los osos polares para aprovechar los restos de su comida. También me llaman zorro ártico."
+ ],
+ [
+  "eagle",
+  "águila calva",
+  "Pesco en los lagos de Norteamérica y aparezco en el escudo de Estados Unidos."
+ ],
+ [
+  "gazelle",
+  "gacela",
+  "Corro y doy saltos muy altos en la sabana para escapar de los guepardos. Mi nombre empieza por «ga»."
+ ],
+ [
+  "ostrich",
+  "avestruz",
+  "Soy el ave más grande del mundo. En vez de volar, corro por la sabana."
+ ],
+ [
+  "llama",
+  "llama",
+  "En los Andes transporto cargas por caminos de montaña. Mi nombre también es una parte del fuego."
+ ],
+ [
+  "antelope",
+  "antílope",
+  "Pertenezco al mismo grupo que las gacelas y los ñus. Mi nombre empieza por «antí»."
+ ],
+ [
+  "fossa",
+  "fosa",
+  "En Madagascar persigo a los lémures por los árboles. Mi nombre también significa un hoyo en la tierra."
+ ],
+ [
+  "panther",
+  "pantera negra",
+  "Puedo ser un leopardo o un jaguar con mucho pigmento oscuro. Mi nombre empieza por «pan»."
+ ],
+ [
+  "mandrill",
+  "mandril",
+  "Soy un mono africano que vive en grandes grupos en la selva. Guardo comida en bolsas dentro de las mejillas."
+ ],
+ [
+  "snow",
+  "leopardo de las nieves",
+  "En las montañas de Asia cazo cabras salvajes. Me llaman el fantasma de las montañas."
+ ],
+ [
+  "wombat",
+  "wombat",
+  "Soy un marsupial australiano que excava túneles. Mis cacas tienen forma de cubo."
+ ],
+ [
+  "wallaby",
+  "wallaby",
+  "Soy pariente del canguro y también viajo a saltos. Mi nombre empieza por «wa» y también se escribe ualabí."
+ ],
+ [
+  "moray",
+  "morena",
+  "Me escondo en las grietas del arrecife. Tengo un segundo par de mandíbulas que me ayuda a tragar."
+ ],
+ [
+  "barracuda",
+  "barracuda",
+  "Espero cerca del arrecife y acelero de golpe para cazar peces. Mi nombre empieza por «barra»."
+ ],
+ [
+  "lantern",
+  "pez linterna",
+  "Vivo en las profundidades y produzco mi propia luz. Muchos de mi familia suben de noche a buscar comida."
+ ],
+ [
+  "clown",
+  "pez payaso",
+  "Vivo protegido entre los tentáculos de una anémona. Mi nombre recuerda a quien hace reír en el circo."
+ ],
+ [
+  "tang",
+  "pez cirujano",
+  "Vivo en arrecifes del Índico y del Pacífico. Mi nombre recuerda al médico que opera en un hospital."
+ ],
+ [
+  "ibis",
+  "ibis rojo",
+  "Busco cangrejos en el barro de los manglares de Sudamérica. Mi nombre empieza por «ib» y soy pariente de un ave sagrada del antiguo Egipto."
+ ],
  [
   "giraffe",
   "jirafa",
@@ -838,7 +1004,8 @@ const recent=saved.recent||{};
 const rare='quokka saki okapi aardvark coati dugong musk_ox peccary warthog ermine opossum tapir'.split(' ');
 const collection=new Set(saved.collection||saved.seen||[]),challenge={value:'mime'};
 const acts={'puppy': 1, 'cat': 1, 'bunny': 1, 'mare': 1, 'pig': 1, 'highland_cow': 1, 'bear': 1, 'camel': 1, 'parakeet': 1, 'crocodile': 1, 'ram': 1, 'bumble_bee': 1, 'lion': 1, 'tiger': 1, 'hippo': 1, 'flamingo': 1, 'panda': 1, 'duck': 1, 'penguin': 1, 'goat': 1, 'giraffe': 1, 'koala': 1, 'zebra': 1, 'elephant': 1, 'kangaroo': 1, 'turtle': 1, 'polar_bear': 1, 'hedgehog': 1, 'gorilla': 1, 'rhinoceros': 1, 'walrus': 1, 'otter': 1, 'cheetah': 1, 'raccoon': 1, 'whale': 1, 'squirrel': 1, 'reindeer': 1, 'jaguar': 1, 'leopard': 1, 'chimpanzee': 1, 'chicken': 1, 'burro': 1, 'snowy_owl': 1, 'toad': 1};
-rare.push(...["beluga", "manatee", "narwhal", "Dendrobatesazureus", "axolotl", "redpanda", "meerkat", "binturong", "capuchinmonkey", "kingfisher", "blackswan", "alpaca", "tarantula", "scorpion", "dragonfly", "mantis", "stingray", "bison", "raccoondog", "seahorse", "armadillo", "aoudad", "argali", "baboon", "chamois", "dormouse", "ground_hog", "jackal", "mink", "mongoose", "pronghorn", "wolverine", "zebu", "chipmunk", "capybara", "anteater", "badger", "salamander", "skunk"]);Object.assign(acts,{"graywolf": 1, "monarchbutterfly": 1, "Coccinellaseptempunctata": 1, "bottlenosedolphin": 1, "guineapig": 1, "sealion": 1, "redfox": 1, "hamster": 1, "snail": 1, "hyena": 1, "sloth": 1, "peacock": 1, "orca": 1, "jellyfish": 1, "octopus": 1, "toucan": 1, "deer": 1, "lizard": 1});
+rare.push(...["beluga", "manatee", "narwhal", "Dendrobatesazureus", "axolotl", "redpanda", "meerkat", "binturong", "capuchinmonkey", "kingfisher", "blackswan", "tarantula", "scorpion", "dragonfly", "mantis", "stingray", "bison", "raccoondog", "seahorse", "armadillo", "aoudad", "argali", "baboon", "chamois", "dormouse", "ground_hog", "jackal", "mink", "mongoose", "pronghorn", "wolverine", "zebu", "chipmunk", "capybara", "anteater", "badger", "salamander"]);Object.assign(acts,{"graywolf": 1, "monarchbutterfly": 1, "Coccinellaseptempunctata": 1, "bottlenosedolphin": 1, "guineapig": 1, "sealion": 1, "redfox": 1, "hamster": 1, "snail": 1, "hyena": 1, "sloth": 1, "peacock": 1, "orca": 1, "jellyfish": 1, "octopus": 1, "toucan": 1, "deer": 1, "lizard": 1});
+rare.push(...["caracara", "caracal", "gold", "loris", "fossa", "mandrill", "wombat", "wallaby", "moray", "barracuda", "lantern", "ibis"]);Object.assign(acts,{"beaver": 1, "skunk": 1, "white": 1, "stork": 1, "ostrich": 1, "llama": 1, "panther": 1, "clown": 1});
 const familiar=animals.filter(a=>acts[a[0]]);
 const basic=()=>['mime','easy'].includes(challenge.value);
 
@@ -944,7 +1111,7 @@ async function stopSpin(){
  action.disabled=false;if(challenge.value==='mime'){reveal();return}phase='guess';step('guess','Ver');hint.hidden=false;hint.disabled=false;
  titleLine.textContent='¿Quién soy?';info.textContent='';
 }
-hint.onclick=()=>{hint.hidden=true;info.textContent=current[2];action.focus({preventScroll:true})};
+hint.onclick=e=>{hint.hidden=true;info.textContent=current[2];if(e.detail===0)action.focus({preventScroll:true})};
 function fitName(){
  const narrow=matchMedia('(max-height:560px) and (orientation:landscape)').matches;
  const ctx=document.createElement('canvas').getContext('2d');ctx.font='100px Lilita,system-ui';
